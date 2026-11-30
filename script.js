@@ -1,19 +1,28 @@
-const glow=document.querySelector('.cursor-glow');
-window.addEventListener('pointermove',e=>{
-  glow.animate({left:`${e.clientX}px`,top:`${e.clientY}px`},{duration:650,fill:'forwards'});
-});
-const io=new IntersectionObserver(entries=>{
-  entries.forEach(e=>{if(e.isIntersecting)e.target.classList.add('visible')});
-},{threshold:.12});
-document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
-document.querySelectorAll('a[href^="#"]').forEach(a=>{
-  a.addEventListener('click',e=>{
-    const el=document.querySelector(a.getAttribute('href'));
-    if(el){e.preventDefault();el.scrollIntoView({behavior:'smooth'});}
+const menu = document.querySelector('.menu-toggle');
+const nav = document.querySelector('.desktop-nav');
+if (menu && nav) {
+  menu.addEventListener('click', () => {
+    const open = nav.classList.toggle('open');
+    menu.setAttribute('aria-expanded', String(open));
+    menu.setAttribute('aria-label', open ? 'Close navigation' : 'Open navigation');
+    menu.textContent = open ? '×' : '☰';
   });
-});
-
-// V4: stagger process cards when they enter the viewport.
-document.querySelectorAll('.process-card').forEach((card, i) => {
-  card.style.transitionDelay = `${i * 90}ms`;
+  nav.querySelectorAll('a').forEach(link => link.addEventListener('click', () => {
+    nav.classList.remove('open');
+    menu.setAttribute('aria-expanded', 'false');
+    menu.setAttribute('aria-label', 'Open navigation');
+    menu.textContent = '☰';
+  }));
+}
+const observer = new IntersectionObserver(entries => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.classList.add('is-visible');
+      observer.unobserve(entry.target);
+    }
+  });
+}, { threshold: 0.12 });
+document.querySelectorAll('.section, .venture-feature, .project-card, .achievement-list article').forEach(el => {
+  el.classList.add('reveal');
+  observer.observe(el);
 });
