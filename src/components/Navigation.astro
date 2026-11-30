@@ -11,7 +11,7 @@ const current = Astro.url.pathname;
 <header class="site-header">
   <a class="wordmark" href="/" aria-label="Bivanjit Paul home"><img src="/bp-logo.webp" alt="Bivanjit Paul" width="54" height="54" /></a>
   <nav class="main-nav" id="main-nav" aria-label="Main navigation">
-    {links.map((item) => <a href={item.href} aria-current={current === item.href || current.startsWith(item.href) ? "page" : undefined}>{item.label}</a>)}
+    {links.map((item) => <a href={item.href} aria-current={(item.href === "/" ? current === "/" : current === item.href || current.startsWith(item.href)) ? "page" : undefined}>{item.label}</a>)}
   </nav>
   <a class="button button-primary nav-contact" href="/contact/">Let's talk</a>
   <button class="menu-toggle" type="button" aria-label="Open navigation" aria-expanded="false" aria-controls="main-nav"><span></span><span></span></button>
