@@ -75,12 +75,12 @@ export const projects: Project[] = [
     name: "Project Kavach",
     category: "Science",
     status: "Presented at NSSS 2026",
-    summary: "Research into melanin-based coatings as lightweight supplementary shielding for CubeSat applications.",
-    description: "Project Kavach investigates melanin-based bio-shielding for radiation protection in CubeSats. The work explored coating samples, UV-C exposure as a proxy and comparative measurements against aluminium.",
+    summary: "Melanin-based CubeSat shielding research: Kavach 1.0 proxy testing and a proposed Kavach 2.0 radiation-aware prototype framework.",
+    description: "Project Kavach investigates melanin-based bio-shielding for CubeSat applications. Kavach 1.0 explored coated and uncoated samples using UV-C proxy measurements; Kavach 2.0 is a proposed undergraduate framework combining a melanin–polymer composite, radiation trend monitoring, cumulative dose tracking and basic adaptive response logic.",
     stack: ["CubeSat concept", "Materials research", "UV-C testing", "Sensor measurements"],
     problem: "Conventional metal shielding can add mass to small satellites. The project explored whether a melanin-based coating could contribute supplementary protection with a small mass penalty.",
     architecture: ["Prepare coated and uncoated comparison samples.", "Expose samples to UV-C as a radiation proxy.", "Record sensor readings and compare relative intensity reduction.", "Assess the concept as supplementary CubeSat shielding."],
-    outcome: "The poster reports a 32% relative reduction for the melanin-coated film and 55% for the 1 mm aluminium sample against the uncoated aluminium reference. These are UV-C proxy measurements, not a demonstration of protection against the full space-radiation environment."
+    outcome: "The Kavach 1.0 poster reports a 32% relative reduction for the melanin-coated film and 55% for the 1 mm aluminium sample against the uncoated aluminium reference. These are UV-C proxy measurements, not a demonstration of protection against the full space-radiation environment. Kavach 2.0 is a proposed undergraduate prototype framework; its hybrid composite, sensing, cumulative dose tracking and safe-mode response require further implementation and validation."
   },
   {
     slug: "ra-1",
