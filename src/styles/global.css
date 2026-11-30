@@ -30,7 +30,7 @@ h1,h2,h3,h4{font-family:var(--display);color:var(--ink)}h1,h2{font-weight:700;le
 .button:active{transform:translateY(0) scale(.975);box-shadow:0 4px 12px #243c7020}
 .nav-contact{min-height:48px;padding-inline:26px}
 .wordmark{width:58px;height:58px;align-items:center;justify-content:center;letter-spacing:0}
-.wordmark img{width:54px;height:54px;object-fit:contain;transition:transform .35s cubic-bezier(.16,1,.3,1)}
+.wordmark img{width:58px;height:58px;object-fit:cover;border-radius:50%;background:#10151d;box-shadow:0 5px 15px #16264c20;transition:transform .35s cubic-bezier(.16,1,.3,1)}
 .wordmark:hover img{transform:rotate(-7deg) scale(1.06)}
 .menu-toggle{position:relative;display:none;align-items:center;justify-content:center;flex-direction:column;gap:5px;background:#fff;border:1px solid #dce4ef;box-shadow:0 4px 14px #263d760c;transition:background .25s,border-color .25s,transform .25s}
 .menu-toggle span{width:20px;height:2px;background:#244c9d;border-radius:4px;margin:0;transform-origin:center;transition:transform .32s cubic-bezier(.16,1,.3,1),opacity .2s,width .25s}
