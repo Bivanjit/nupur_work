@@ -57,8 +57,16 @@ const featured = projects.slice(0, 6);
   <section class="work-preview">
     <div class="container">
       <div class="section-heading"><p class="eyebrow">02 / SOFTWARE & PROJECTS</p><h2>From product ideas<br />to <em>working systems.</em></h2><p>My project work covers AI-assisted operations, student tools, web applications, data pipelines, interactive experiments and science research. Each project has a different goal, approach and stage of development.</p></div>
-      <div class="home-project-list">
-        {featured.map((project) => <a class="home-project-row" href={`/work/${project.slug}/`}><span class="project-number">{project.number}</span><span class="project-name">{project.name}<small>View project details</small></span><span class="project-view">View project</span></a>)}
+      <div class="home-project-showcase">
+        {featured.map((project) => <article class="home-project-card" data-reveal>
+          <div class="home-project-card-top"><span class="project-number">{project.number}</span><span class="home-project-category">{project.category}</span></div>
+          <p class="eyebrow">{project.status}</p>
+          <h3>{project.name}</h3>
+          <p class="home-project-summary">{project.summary}</p>
+          <p class="home-project-description">{project.description}</p>
+          <div class="home-project-stack">{project.stack.map((item) => <span>{item}</span>)}</div>
+          <a class="button button-glass button-compact" href={`/work/${project.slug}/`}>Explore dedicated case study <span aria-hidden="true">↗</span></a>
+        </article>)}
       </div>
       <div style="text-align:center;margin-top:28px"><a class="button button-primary button-large" href="/work/">View all projects</a></div>
     </div>
@@ -98,4 +106,19 @@ const featured = projects.slice(0, 6);
     <p>I'm open to conversations around software development, AI automation, education technology, Physics teaching and science projects.</p>
     <a class="button button-primary button-large" href="/contact/">Contact Bivanjit</a>
   </section>
+<style>
+  .home-project-showcase{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-top:34px}
+  .home-project-card{position:relative;display:flex;flex-direction:column;align-items:flex-start;min-width:0;padding:clamp(22px,3vw,34px);border:1px solid var(--line,rgba(255,255,255,.12));border-radius:24px;background:linear-gradient(145deg,rgba(255,255,255,.055),rgba(255,255,255,.018));backdrop-filter:blur(16px);transition:transform .28s ease,border-color .28s ease,background .28s ease}
+  .home-project-card:hover{transform:translateY(-5px);border-color:rgba(190,220,255,.3);background:linear-gradient(145deg,rgba(255,255,255,.085),rgba(255,255,255,.025))}
+  .home-project-card-top{display:flex;align-items:center;justify-content:space-between;width:100%;margin-bottom:28px}
+  .home-project-category,.home-project-stack span{font-size:.68rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted,#a7a7ad)}
+  .home-project-card>.eyebrow{margin:0 0 8px}
+  .home-project-card h3{font-size:clamp(1.45rem,2.3vw,2rem);margin:0 0 12px}
+  .home-project-summary{font-size:1rem;line-height:1.6;font-weight:600;margin:0 0 12px}
+  .home-project-description{font-size:.9rem;line-height:1.75;color:var(--muted,#a7a7ad);margin:0 0 22px}
+  .home-project-stack{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 24px}
+  .home-project-stack span{padding:7px 10px;border:1px solid var(--line,rgba(255,255,255,.12));border-radius:999px}
+  .home-project-card .button{margin-top:auto}
+  @media(max-width:720px){.home-project-showcase{grid-template-columns:1fr}.home-project-card{border-radius:20px}}
+</style>
 </BaseLayout>
