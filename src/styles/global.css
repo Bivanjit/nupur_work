@@ -379,3 +379,9 @@ a{color:inherit}
  .research-photo img{display:block;min-height:0}
  .footer-action>.button{width:100%;max-width:360px}
 }
+
+/* Restrained colour semantics for Kavach research cards */
+.version-card:first-child .version-tag{color:var(--amber)}
+.version-next .version-tag{color:var(--green)}
+.kavach-20-grid.two article:nth-child(2) .eyebrow{color:var(--red)}
+.kavach-20-grid.two article:nth-child(3) .eyebrow{color:var(--orange)}
