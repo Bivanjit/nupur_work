@@ -22,6 +22,39 @@ const structuredData = isKavach
     </header>
     {isKavach ? <div class="case-poster"><img src="/images/project-kavach-poster.svg" alt="Project Kavach research poster presented at the 23rd National Space Science Symposium 2026" loading="lazy" /><p class="results-note">Project Kavach poster · Abstract NSSS2026ABS122 · Session PS-5</p></div> : <div class="case-art"><div class:list={["case-art-mark", `art-${project.slug}`]}><span>{project.name.split(" ").map((part) => part[0]).join("").slice(0, 3)}</span></div><p>PROJECT NOTE / {project.number}</p></div>}
     {isKavach && <section class="recognition-section" style="margin-top:35px;border-radius:24px"><div class="container recognition-grid"><div><p class="eyebrow">NSSS 2026 · PRESENTATION</p><h2>Presented at<br /><em>Umiam, Meghalaya.</em></h2><p class="recognition-intro">23rd National Space Science Symposium · 23-27 February 2026</p></div><div class="recognition-copy"><p>Project Kavach was presented at the 23rd National Space Science Symposium, held at Umiam, Meghalaya, from 23 to 27 February 2026. The symposium was jointly organised by the Indian Space Research Organisation and the North Eastern Space Applications Centre, with the Government of Meghalaya.</p><p>The poster lists Bivanjit Paul as presenting author, alongside Nupur Debnath and Supriya Mazumdar, with affiliation to Rabindranath Tagore University. The abstract identifier is NSSS2026ABS122 and the presentation session is PS-5.</p></div></div></section>}
+    {isKavach && <section class="kavach-20 container">
+      <header class="kavach-20-heading">
+        <p class="eyebrow">NEXT RESEARCH PHASE · UG-LEVEL PROTOTYPE FRAMEWORK</p>
+        <h2>Project Kavach <span>2.0</span></h2>
+        <p>Kavach evolves from a passive material experiment into a radiation-aware subsystem concept: hybrid bio-composite shielding, trend monitoring, cumulative dose tracking and a basic adaptive response.</p>
+      </header>
+      <div class="kavach-version-grid">
+        <article class="glass-panel version-card"><span class="version-tag">01 · PASSIVE</span><h3>Kavach 1.0</h3><p>Material feasibility study: melanin-based coating, comparative UV-C proxy measurements and a passive supplementary shielding concept.</p></article>
+        <article class="glass-panel version-card version-next"><span class="version-tag">02 · RADIATION-AWARE</span><h3>Kavach 2.0</h3><p>A hybrid melanin–hydrogen-rich polymer composite combined with sensing, dose-budget tracking, selective subsystem shielding and a simple safe-mode response.</p></article>
+      </div>
+      <section class="kavach-abstract glass-panel">
+        <p class="eyebrow">RESEARCH ABSTRACT · CONCEPT PROPOSAL</p>
+        <h3>Biology-inspired materials for small-satellite protection.</h3>
+        <p>CubeSats provide an accessible platform for student research, low-cost scientific missions and space-technology demonstrations, but their compact electronics and sensors remain vulnerable to the space-radiation environment. Conventional shielding materials such as aluminium and titanium can add mass and cost, creating constraints for small spacecraft with limited payload capacity.</p>
+        <p>This research direction investigates melanin-based coatings and biofilm-inspired composites as lightweight supplementary materials. Melanin, a pigment found in certain fungi and extremophiles, motivates the exploration of thin protective layers made by incorporating melanin into polymer films or immobilised biofilm matrices. The concept is to investigate whether such materials could reduce radiation exposure trends without the mass penalties associated with thicker metallic shielding.</p>
+        <p>The proposed work has three goals: use radiation-transport modelling to compare melanin-based films with aluminium under representative space-radiation spectra; test coated and uncoated samples under suitable ionising-radiation and environmental conditions, including vacuum exposure and thermal cycling; and assess system-level integration by estimating mass, thickness, thermal and optical effects on CubeSat panels or instrument housings.</p>
+        <p>The innovation is the application of biotechnology-inspired materials to a space-engineering problem. Rather than claiming a replacement for conventional shielding, the research explores a potentially lightweight and scalable supplementary approach for small-satellite architectures.</p>
+      </section>
+      <div class="kavach-20-grid">
+        <article class="glass-panel"><p class="eyebrow">01 / MATERIAL LAYER</p><h3>Hybrid composite</h3><ul><li>Fabricate melanin–polymer samples</li><li>Compare attenuation trends across thicknesses</li><li>Explore melanin with hydrogen-rich polymer matrices</li></ul></article>
+        <article class="glass-panel"><p class="eyebrow">02 / ELECTRONICS</p><h3>Radiation trend monitoring</h3><ul><li>Integrate a trend-based radiation sensor</li><li>Log cumulative exposure and dose-budget estimates</li><li>Display readings and alerts on a simple interface</li></ul></article>
+        <article class="glass-panel"><p class="eyebrow">03 / ADAPTIVE LOGIC</p><h3>Basic response simulation</h3><ul><li>Detect a configurable threshold crossing</li><li>Simulate reduced processing load</li><li>Trigger a safe-mode LED and record an alert event</li></ul></article>
+      </div>
+      <section class="glass-panel kavach-novelty">
+        <p class="eyebrow">INTEGRATION & NOVELTY</p><h3>From passive coating to radiation-aware subsystem.</h3>
+        <p>The undergraduate-level novelty is the integration of bio-composite shielding, radiation trend monitoring and basic adaptive logic in one modular demonstrator. Proposed elements include a radiation budget tracking framework, a Radiation Protection Efficiency Index (RPEI), selective subsystem shielding and a plug-and-play panel concept. The contribution is an integrated architecture, not a claim of new radiation physics.</p>
+      </section>
+      <div class="kavach-20-grid two">
+        <article class="glass-panel"><p class="eyebrow">LIMITATIONS · HONEST SCOPE</p><h3>What it does not claim</h3><ul><li>No proton or heavy-ion validation at this stage</li><li>Monitoring is based on relative trends, not space-qualified dosimetry</li><li>Composite degradation and long-duration survivability remain unvalidated</li><li>The prototype is not a flight-qualified radiation shield</li></ul></article>
+        <article class="glass-panel"><p class="eyebrow">FUTURE WORK · KAVACH 3.0 PATHWAY</p><h3>Where research can go next</h3><ul><li>Monte Carlo radiation-transport simulations</li><li>Proton and heavy-ion testing</li><li>High-altitude balloon validation</li><li>Multi-layer composite optimisation and distributed sensing</li><li>Machine-learning degradation modelling and a space-qualification roadmap</li></ul></article>
+      </div>
+      <p class="kavach-scope-note">Kavach 2.0 is a proposed undergraduate research prototype framework. UV-C proxy measurements from Kavach 1.0 are not equivalent to proton, heavy-ion or full-spectrum space-radiation testing. The system is intended to demonstrate integration and measurable trends, not replace established satellite shielding.</p>
+    </section>}
     <div class="case-content">
       <section><p class="eyebrow">01 / THE PROBLEM</p><h2>{isKavach ? "Why investigate new shielding materials?" : "Why I started it."}</h2><p>{project.problem}</p></section>
       <section><p class="eyebrow">02 / HOW IT WORKS</p><h2>{isKavach ? "Research methodology." : "System outline."}</h2><ol class="architecture-list">{project.architecture.map((step) => <li>{step}</li>)}</ol></section>
