@@ -1,0 +1,33 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import { projects } from "../../data/projects";
+export function getStaticPaths() {
+  return projects.map((project) => ({ params: { slug: project.slug }, props: { project } }));
+}
+const { project } = Astro.props;
+---
+<BaseLayout title={`${project.name} | Bivanjit Paul`} description={project.summary}>
+  <article class="case-study container">
+    <a class="back-link" href="/work/">← All selected work</a>
+    <header class="case-hero">
+      <p class="eyebrow">{project.number} / {project.category} <span class="eyebrow-divider">/</span> {project.status}</p>
+      <h1>{project.name}<span>.</span></h1>
+      <p class="case-lede">{project.description}</p>
+      <div class="case-meta"><span>ROLE <b>Independent project</b></span><span>STATUS <b>{project.status}</b></span><span>FIELD <b>{project.category}</b></span></div>
+    </header>
+    <div class="case-art">
+      <div class:list={["case-art-mark", `art-${project.slug}`]}><span>{project.slug === "project-kavach" ? "K" : project.name.split(" ").map((part) => part[0]).join("").slice(0, 3)}</span></div>
+      <p>PROJECT NOTE / {project.number}</p>
+    </div>
+    <div class="case-content">
+      <section><p class="eyebrow">01 / THE PROBLEM</p><h2>Why I started it.</h2><p>{project.problem}</p></section>
+      <section><p class="eyebrow">02 / HOW IT WORKS</p><h2>System outline.</h2><ol class="architecture-list">{project.architecture.map((step) => <li>{step}</li>)}</ol></section>
+      <section><p class="eyebrow">03 / CURRENT STATE</p><h2>Where it stands.</h2><p>{project.outcome}</p></section>
+      <section><p class="eyebrow">04 / TOOLS</p><h2>Stack.</h2><div class="stack-list">{project.stack.map((item) => <span>{item}</span>)}</div></section>
+    </div>
+    <div class="case-end">
+      {project.link ? <a class="button button-dark" href={project.link} target="_blank" rel="noreferrer">Project repository <span>↗</span></a> : <span class="eyebrow">INDEPENDENT RESEARCH / PROJECT ARCHIVE</span>}
+      <a class="text-link" href="/work/">Back to the index ↗</a>
+    </div>
+  </article>
+</BaseLayout>
