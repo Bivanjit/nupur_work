@@ -5,8 +5,12 @@ export function getStaticPaths() {
   return projects.map((project) => ({ params: { slug: project.slug }, props: { project } }));
 }
 const { project } = Astro.props;
+const projectUrl = new URL(Astro.url.pathname, "https://bivanjit-paul.pages.dev").toString();
+const structuredData = project.slug === "project-kavach"
+  ? { "@type": "CreativeWork", name: project.name, description: project.summary, author: { "@type": "Person", name: "Bivanjit Paul" }, url: projectUrl, inLanguage: "en" }
+  : { "@type": "SoftwareApplication", name: project.name, description: project.summary, applicationCategory: project.category, operatingSystem: "Web", author: { "@type": "Person", name: "Bivanjit Paul" }, url: projectUrl };
 ---
-<BaseLayout title={`${project.name} | Bivanjit Paul`} description={project.summary}>
+<BaseLayout title={`${project.name} | Bivanjit Paul`} description={project.summary} structuredData={structuredData}>
   <article class="case-study container">
     <a class="back-link" href="/work/">← All selected work</a>
     <header class="case-hero">
@@ -15,10 +19,7 @@ const { project } = Astro.props;
       <p class="case-lede">{project.description}</p>
       <div class="case-meta"><span>ROLE <b>Independent project</b></span><span>STATUS <b>{project.status}</b></span><span>FIELD <b>{project.category}</b></span></div>
     </header>
-    <div class="case-art">
-      <div class:list={["case-art-mark", `art-${project.slug}`]}><span>{project.slug === "project-kavach" ? "K" : project.name.split(" ").map((part) => part[0]).join("").slice(0, 3)}</span></div>
-      <p>PROJECT NOTE / {project.number}</p>
-    </div>
+    <div class="case-art"><div class:list={["case-art-mark", `art-${project.slug}`]}><span>{project.slug === "project-kavach" ? "K" : project.name.split(" ").map((part) => part[0]).join("").slice(0, 3)}</span></div><p>PROJECT NOTE / {project.number}</p></div>
     <div class="case-content">
       <section><p class="eyebrow">01 / THE PROBLEM</p><h2>Why I started it.</h2><p>{project.problem}</p></section>
       <section><p class="eyebrow">02 / HOW IT WORKS</p><h2>System outline.</h2><ol class="architecture-list">{project.architecture.map((step) => <li>{step}</li>)}</ol></section>
