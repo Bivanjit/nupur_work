@@ -1,0 +1,17 @@
+---
+const links = [
+  { href: "/work/", label: "Work" },
+  { href: "/ventures/", label: "Ventures" },
+  { href: "/teaching/", label: "Teaching" },
+  { href: "/about/", label: "About" }
+];
+const current = Astro.url.pathname;
+---
+<header class="site-header">
+  <a class="wordmark" href="/" aria-label="Bivanjit Paul home">BP<span>.</span></a>
+  <nav class="main-nav" id="main-nav" aria-label="Main navigation">
+    {links.map((item) => <a href={item.href} aria-current={current === item.href || (item.href !== "/" && current.startsWith(item.href)) ? "page" : undefined}>{item.label}</a>)}
+  </nav>
+  <a class="nav-contact" href="/contact/">Contact <span aria-hidden="true">↗</span></a>
+  <button class="menu-toggle" type="button" aria-label="Open navigation" aria-expanded="false" aria-controls="main-nav"><span></span><span></span></button>
+</header>
