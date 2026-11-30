@@ -1,0 +1,25 @@
+/* Final mobile and contrast fixes requested for the portfolio */
+.hero-actions .hero-choice,.hero-actions .hero-choice:link,.hero-actions .hero-choice:visited{color:#f7f9ff!important;-webkit-text-fill-color:#f7f9ff!important;opacity:1!important;visibility:visible!important}
+.hero-actions .hero-choice .choice-title,.hero-actions .hero-choice .choice-subtitle{display:block!important;color:#f7f9ff!important;-webkit-text-fill-color:#f7f9ff!important;opacity:1!important;visibility:visible!important;position:relative;z-index:1}
+.hero-actions .hero-choice .choice-title{font-size:16px!important;font-weight:750;line-height:1.3}
+.hero-actions .hero-choice .choice-subtitle{font-size:11px!important;line-height:1.4;color:#dce5ff!important;-webkit-text-fill-color:#dce5ff!important}
+.venture-detail-smart{background:linear-gradient(135deg,#101b1b 0%,#101827 55%,#15172b 100%)!important;color:#edf3ff!important;border:1px solid rgba(161,184,255,.2)!important;border-radius:28px;box-shadow:inset 0 1px rgba(255,255,255,.06),0 22px 60px rgba(0,0,0,.28);overflow:hidden}
+.venture-detail-smart .venture-detail-head,.venture-detail-smart .venture-detail-grid,.venture-detail-smart .service-list{color:#edf3ff!important}
+.venture-detail-smart .venture-detail-head .eyebrow,.venture-detail-smart .venture-detail-head>span{color:#9eb8ff!important}
+.venture-detail-smart .venture-detail-grid h2,.venture-detail-smart .venture-detail-grid h2 em{color:#f4f7ff!important}
+.venture-detail-smart .venture-detail-grid h2 em{color:#8daaff!important}
+.venture-detail-smart .venture-lede,.venture-detail-smart .venture-detail-copy p,.venture-detail-smart .venture-detail-copy p strong{color:#c8d3e5!important}
+.venture-detail-smart .venture-detail-copy p strong{color:#fff!important}
+.venture-detail-smart .service-list span{color:#dce6f8!important;background:rgba(255,255,255,.055)!important;border:1px solid rgba(255,255,255,.12)!important}
+.compact-footer{padding:42px 0 18px!important}
+.compact-footer .footer-main{align-items:center;gap:28px;padding-bottom:28px}
+.compact-footer .footer-copy{max-width:520px}
+.compact-footer .footer-copy h2{font-size:clamp(25px,3.1vw,36px)!important;line-height:1.15!important;letter-spacing:-.045em!important;margin:8px 0 9px!important}
+.compact-footer .footer-copy>p:last-child{font-size:12px!important;line-height:1.65;margin:0}
+.compact-footer .footer-action{min-width:0;gap:10px}
+.compact-footer .footer-action>.button{min-height:48px;width:100%;max-width:300px}
+.compact-footer .footer-social{margin-top:2px;gap:8px}
+.compact-footer .footer-social a{min-height:48px;padding:9px 11px}
+.social-icon-img{width:26px;height:26px;flex:0 0 26px;object-fit:contain;display:block;border-radius:7px}
+.facebook-icon{background:#2465c7;padding:4px}.linkedin-icon{background:#0878a9;padding:4px}.instagram-icon{background:linear-gradient(135deg,#7651c9,#d94b83,#f1a34d);padding:4px}
+@media(max-width:650px){.hero-actions .hero-choice{min-height:88px}.hero-actions .hero-choice .choice-title{font-size:14px!important}.hero-actions .hero-choice .choice-subtitle{font-size:10px!important}.venture-detail-smart{margin-top:24px}.compact-footer{padding:38px 0 18px!important}.compact-footer .footer-main{padding-bottom:26px}.compact-footer .footer-copy h2{font-size:27px!important}.compact-footer .footer-action{margin-top:18px}.compact-footer .footer-action>.button{max-width:100%}.compact-footer .footer-social a{justify-content:flex-start;gap:8px;font-size:10px}}
