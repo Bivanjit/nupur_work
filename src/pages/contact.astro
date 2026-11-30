@@ -16,13 +16,14 @@ import BaseLayout from "../layouts/BaseLayout.astro";
     <p class="contact-location">CURRENTLY IN <strong>HOJAI, ASSAM</strong></p>
   </section>
   <script>
-    document.querySelector("[data-copy-email]")?.addEventListener("click", async (event) => {
-      const button = event.currentTarget;
+    const copyButton = document.querySelector<HTMLButtonElement>("[data-copy-email]");
+    copyButton?.addEventListener("click", async () => {
+      const email = copyButton.dataset.copyEmail || "paulbivanjit@gmail.com";
       try {
-        await navigator.clipboard.writeText(button.dataset.copyEmail);
-        button.innerHTML = "Email copied <span>✓</span>";
+        await navigator.clipboard.writeText(email);
+        copyButton.innerHTML = "Email copied <span>✓</span>";
       } catch {
-        window.location.href = "mailto:" + button.dataset.copyEmail;
+        window.location.href = "mailto:" + email;
       }
     });
   </script>
