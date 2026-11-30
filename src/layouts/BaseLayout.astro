@@ -84,8 +84,8 @@ const graph = {
     </div>
     <script>
       const setupNavigation = () => {
-        const button = document.querySelector(".menu-toggle");
-        const nav = document.querySelector("#main-nav");
+        const button = document.querySelector<HTMLButtonElement>(".menu-toggle");
+        const nav = document.querySelector<HTMLElement>("#main-nav");
         if (!button || !nav || button.dataset.ready === "true") return;
         button.dataset.ready = "true";
         button.addEventListener("click", () => {
@@ -117,8 +117,8 @@ const graph = {
         items.forEach((item) => observer.observe(item));
       };
       const setupFilters = () => {
-        const buttons = document.querySelectorAll("[data-filter]");
-        const rows = document.querySelectorAll("[data-project-category]");
+        const buttons = document.querySelectorAll<HTMLButtonElement>("[data-filter]");
+        const rows = document.querySelectorAll<HTMLElement>("[data-project-category]");
         buttons.forEach((button) => button.addEventListener("click", () => {
           const value = button.getAttribute("data-filter");
           buttons.forEach((item) => item.setAttribute("aria-pressed", String(item === button)));
