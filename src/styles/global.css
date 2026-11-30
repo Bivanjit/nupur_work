@@ -62,3 +62,11 @@ h1,h2,h3,h4{font-family:var(--display);color:var(--ink)}h1,h2{font-weight:700;le
  .proof-stat strong span{font-size:.46em}
 }
 @media(prefers-reduced-motion:reduce){.main-nav,.main-nav a,.menu-toggle span,.wordmark img{transition:none!important}}
+
+.recognition-banner{display:flex;align-items:center;justify-content:space-between;gap:28px;padding:30px 34px;margin-top:56px;margin-bottom:30px;border:1px solid #d6e2f1;border-radius:26px;background:linear-gradient(105deg,#eaf1ff,#eef9f2 70%,#fff4e5)}
+.recognition-banner>div{max-width:780px}
+.recognition-banner h2{font-size:clamp(24px,3.3vw,38px);letter-spacing:-.055em;line-height:1.15;margin:10px 0}
+.recognition-banner p:not(.eyebrow){font-size:13px;line-height:1.85;color:var(--muted);margin:0}
+.teaching-metrics strong{display:inline-flex;align-items:baseline;white-space:nowrap;line-height:1.05;font-variant-numeric:lining-nums tabular-nums;letter-spacing:-.06em}
+.teaching-metrics strong sup{display:inline-block;position:static;vertical-align:baseline;line-height:1;font-size:.48em;letter-spacing:-.02em;margin:0;padding:0;transform:translateY(-.025em)}
+@media(max-width:650px){.recognition-banner{display:block;text-align:center;padding:24px 20px;margin-top:35px;margin-bottom:10px}.recognition-banner .button{margin-top:18px}.recognition-banner h2{font-size:27px}.recognition-banner p:not(.eyebrow){font-size:12px}}
