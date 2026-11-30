@@ -20,22 +20,43 @@ const person = {
   name: "Bivanjit Paul",
   url: site,
   image: fullImage,
-  description: "Founder of Bronaxis and SmartPrep Axom, full-stack web developer, AI automation builder, Physics educator and science project presenter from Hojai, Assam, India.",
+  description: "Founder of Bronaxis and SmartPrep Axom, full-stack web developer, AI automation builder, Physics educator and science researcher from Hojai, Assam, India.",
   jobTitle: ["Founder", "Full-Stack Web Developer", "AI Automation Developer", "Physics Educator"],
+  award: [
+    "Young Scientist recognition for space research at NSSS 2026",
+    "First student from Assam recognised with the Young Scientist designation for space research",
+    "2026 State-Level Science Exhibition winner"
+  ],
+  hasOccupation: [
+    { "@type": "Occupation", "name": "Software Developer" },
+    { "@type": "Occupation", "name": "Founder" },
+    { "@type": "Occupation", "name": "Physics Educator" }
+  ],
   homeLocation: { "@type": "Place", name: "Hojai, Assam, India" },
-  knowsAbout: ["Full-stack web development", "PHP", "JavaScript", "AI automation", "Business growth strategy", "Education technology", "Physics education", "Assam CEE preparation", "CubeSat concepts", "Melanin-based bio-shielding research"],
-  sameAs: ["https://github.com/Bivanjit", "https://www.linkedin.com/in/bivanjit-paul-29758a286/", "https://www.instagram.com/biv_annnn/"]
+  knowsAbout: [
+    "Full-stack web development", "PHP", "JavaScript", "AI automation",
+    "Business growth strategy", "Education technology", "Physics education",
+    "Assam CEE preparation", "NEET preparation", "JEE preparation",
+    "CubeSat concepts", "Melanin-based bio-shielding research"
+  ],
+  sameAs: [
+    "https://github.com/Bivanjit",
+    "https://www.linkedin.com/in/bivanjit-paul-29758a286/",
+    "https://www.instagram.com/biv_annnn/"
+  ]
 };
 const organizations = [
-  { "@type": "Organization", name: "Bronaxis", url: "https://bronaxis.in", founder: { "@id": site + "#person" }, description: "A software and AI automation venture founded by Bivanjit Paul." },
-  { "@type": "Organization", name: "SmartPrep Axom", url: "https://smartprepaxom.bronaxis.in", founder: { "@id": site + "#person" }, description: "An education technology platform for Assam CEE and entrance exam preparation." }
+  { "@type": "Organization", "@id": site + "#bronaxis", name: "Bronaxis", url: "https://bronaxis.in", founder: { "@id": site + "#person" }, description: "A software and AI automation studio founded by Bivanjit Paul, building operational workflows, websites and custom digital systems." },
+  { "@type": "Organization", "@id": site + "#smartprep-axom", name: "SmartPrep Axom", url: "https://smartprepaxom.bronaxis.in", founder: { "@id": site + "#person" }, description: "An Assam-focused exam intelligence and preparation platform for Assam CEE and other entrance-exam aspirants." }
 ];
 const pathParts = Astro.url.pathname.split("/").filter(Boolean);
 const breadcrumbs = [{ "@type": "ListItem", position: 1, name: "Home", item: site + "/" }];
 let currentPath = "";
 pathParts.forEach((part, index) => {
   currentPath += "/" + part + "/";
-  const name = index === pathParts.length - 1 ? title.split("|")[0].trim() : part.replace(/-/g, " ").replace(/\\b\\w/g, (letter) => letter.toUpperCase());
+  const name = index === pathParts.length - 1
+    ? title.split("|")[0].trim()
+    : part.replace(/-/g, " ").replace(/\b\w/g, (letter) => letter.toUpperCase());
   breadcrumbs.push({ "@type": "ListItem", position: index + 2, name, item: site + currentPath });
 });
 const graph = {
@@ -43,7 +64,7 @@ const graph = {
   "@graph": [
     person,
     ...organizations,
-    { "@type": "WebSite", name: "Bivanjit Paul", url: site, publisher: { "@id": site + "#person" }, inLanguage: "en-IN" },
+    { "@type": "WebSite", "@id": site + "#website", name: "Bivanjit Paul", url: site, publisher: { "@id": site + "#person" }, inLanguage: "en-IN" },
     { "@type": "BreadcrumbList", itemListElement: breadcrumbs },
     ...(structuredData ? [structuredData] : [])
   ]
@@ -61,7 +82,7 @@ const graph = {
     <meta name="author" content="Bivanjit Paul" />
     <meta name="robots" content={noindex ? "noindex,nofollow" : "index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1"} />
     <link rel="canonical" href={canonical} />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="icon" type="image/svg+xml" href="/logo.svg" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Manrope:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
@@ -92,17 +113,23 @@ const graph = {
         const nav = document.querySelector<HTMLElement>("#main-nav");
         if (!button || !nav || button.dataset.ready === "true") return;
         button.dataset.ready = "true";
+        const closeMenu = () => {
+          button.setAttribute("aria-expanded", "false");
+          button.setAttribute("aria-label", "Open navigation");
+          nav.classList.remove("is-open");
+          document.body.classList.remove("menu-open");
+        };
         button.addEventListener("click", () => {
           const open = button.getAttribute("aria-expanded") !== "true";
           button.setAttribute("aria-expanded", String(open));
           button.setAttribute("aria-label", open ? "Close navigation" : "Open navigation");
           nav.classList.toggle("is-open", open);
+          document.body.classList.toggle("menu-open", open);
         });
-        nav.querySelectorAll("a").forEach((link) => link.addEventListener("click", () => {
-          button.setAttribute("aria-expanded", "false");
-          button.setAttribute("aria-label", "Open navigation");
-          nav.classList.remove("is-open");
-        }));
+        nav.querySelectorAll("a").forEach((link) => link.addEventListener("click", closeMenu));
+        document.addEventListener("keydown", (event) => {
+          if (event.key === "Escape") closeMenu();
+        });
       };
       const setupReveals = () => {
         const items = document.querySelectorAll("[data-reveal]");
@@ -112,7 +139,10 @@ const graph = {
         }
         const observer = new IntersectionObserver((entries) => {
           entries.forEach((entry) => {
-            if (entry.isIntersecting) { entry.target.classList.add("is-visible"); observer.unobserve(entry.target); }
+            if (entry.isIntersecting) {
+              entry.target.classList.add("is-visible");
+              observer.unobserve(entry.target);
+            }
           });
         }, { threshold: 0.1 });
         items.forEach((item) => observer.observe(item));
@@ -147,12 +177,22 @@ const graph = {
         button.dataset.ready = "true";
         button.addEventListener("click", async () => {
           const email = button.dataset.copyEmail || "paulbivanjit@gmail.com";
-          try { await navigator.clipboard.writeText(email); button.textContent = "Email copied ✓"; }
-          catch { window.location.href = "mailto:" + email; }
+          try {
+            await navigator.clipboard.writeText(email);
+            button.textContent = "Email copied";
+          } catch {
+            window.location.href = "mailto:" + email;
+          }
         });
       };
       document.documentElement.classList.add("js");
-      const init = () => { setupNavigation(); setupReveals(); setupFilters(); setupProjectPreview(); setupCopy(); };
+      const init = () => {
+        setupNavigation();
+        setupReveals();
+        setupFilters();
+        setupProjectPreview();
+        setupCopy();
+      };
       init();
       document.addEventListener("astro:page-load", init);
     </script>
