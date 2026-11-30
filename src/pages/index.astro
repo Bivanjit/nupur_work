@@ -13,8 +13,8 @@ const featured = projects.slice(0, 6);
       <h1>Software, Physics<br />and <em>space research.</em></h1>
       <p class="hero-intro"><strong>I'm Bivanjit Paul, 19</strong>, a founder and software developer from Hojai, Assam. I founded Bronaxis and SmartPrep Axom, build web systems with PHP and JavaScript, teach Physics and mathematics, and presented Project Kavach at NSSS 2026.</p>
       <div class="hero-actions">
-        <a class="button button-primary" href="/work/">Explore my work <span>↗</span></a>
-        <a class="button button-soft" href="/about/">My story <span>↗</span></a>
+        <a class="button button-primary hero-choice" href="/work/"><span class="choice-title">Explore my work</span><span class="choice-subtitle">Selected projects & builds</span></a>
+        <a class="button button-glass hero-choice" href="/about/"><span class="choice-title">My story</span><span class="choice-subtitle">Background & achievements</span></a>
       </div>
       <div class="hero-footnote"><span>FOUNDER · BRONAXIS</span><span>FOUNDER · SMARTPREP AXOM</span><span>PROJECT KAVACH · NSSS 2026</span></div>
     </div>
@@ -47,11 +47,11 @@ const featured = projects.slice(0, 6);
     <div class="venture-split">
       <article class="venture-panel">
         <div class="venture-visual bronaxis-visual"><span class="visual-kicker">SOFTWARE · AI · AUTOMATION</span><div class="bronaxis-word">BRONAXIS<span>.</span></div><span class="visual-bottom">A SOFTWARE & DIGITAL SOLUTIONS STUDIO</span></div>
-        <div class="venture-description"><p class="eyebrow">FOUNDER / 01</p><h3>Bronaxis — building digital solutions and automated systems.</h3><p>Bronaxis is my technology venture focused on AI automation, full-stack web development, custom websites, business workflows and digital products. I work on practical solutions that connect business needs with reliable software.</p><a class="arrow-link" href="/ventures/#bronaxis">Explore Bronaxis <span>↗</span></a></div>
+        <div class="venture-description"><p class="eyebrow">FOUNDER / 01</p><h3>Bronaxis — building digital solutions and automated systems.</h3><p>Bronaxis is my technology venture focused on AI automation, full-stack web development, custom websites, business workflows and digital products. I work on practical solutions that connect business needs with reliable software.</p><a class="button button-glass button-compact" href="https://bronaxis.in" target="_blank" rel="noreferrer">Explore Bronaxis</a></div>
       </article>
       <article class="venture-panel">
         <div class="venture-visual smartprep-visual"><span class="visual-kicker">EDUCATION TECHNOLOGY · ASSAM</span><div class="smartprep-word">SMARTPREP <span>AXOM</span></div><span class="visual-bottom">PREPARE SMARTER · PERFORM BETTER</span></div>
-        <div class="venture-description"><p class="eyebrow">FOUNDER / 02</p><h3>SmartPrep Axom — exam preparation built for Assam.</h3><p>SmartPrep Axom is an education platform I am building for Assam CEE aspirants and other entrance-exam students. It brings together previous-year questions, practice, mock tests, performance insights and college-prediction tools.</p><a class="arrow-link green" href="/ventures/#smartprep">Explore SmartPrep Axom <span>↗</span></a></div>
+        <div class="venture-description"><p class="eyebrow">FOUNDER / 02</p><h3>SmartPrep Axom — exam preparation built for Assam.</h3><p>SmartPrep Axom is an education platform I am building for Assam CEE aspirants and other entrance-exam students. It brings together previous-year questions, practice, mock tests, performance insights and college-prediction tools.</p><a class="button button-glass button-compact" href="https://smartprepaxom.bronaxis.in" target="_blank" rel="noreferrer">Explore SmartPrep Axom</a></div>
       </article>
     </div>
   </section>
@@ -60,9 +60,9 @@ const featured = projects.slice(0, 6);
     <div class="container">
       <div class="section-heading"><p class="eyebrow">02 / SOFTWARE & PROJECTS</p><h2>From product ideas<br />to <em>working systems.</em></h2><p>My project work covers AI-assisted operations, student tools, web applications, data pipelines, interactive experiments and science research. Each project has a different goal, approach and stage of development.</p></div>
       <div class="home-project-list">
-        {featured.map((project) => <a class="home-project-row" href={`/work/${project.slug}/`}><span class="project-number">{project.number}</span><span class="project-name">{project.name}</span><span class="project-arrow">↗</span></a>)}
+        {featured.map((project) => <a class="home-project-row" href={`/work/${project.slug}/`}><span class="project-number">{project.number}</span><span class="project-name">{project.name}<small>View project details</small></span><span class="project-view">View project</span></a>)}
       </div>
-      <div style="text-align:center;margin-top:28px"><a class="button button-primary" href="/work/">View all projects <span>↗</span></a></div>
+      <div style="text-align:center;margin-top:28px"><a class="button button-primary button-large" href="/work/">View all projects</a></div>
     </div>
   </section>
 
@@ -72,7 +72,7 @@ const featured = projects.slice(0, 6);
       <h2>Make the basics strong.<br /><em>Then aim higher.</em></h2>
       <p>Teaching is an important part of my work. I focus on explaining concepts from first principles, strengthening mathematical foundations, solving problems step by step and helping students move from basic understanding to board and entrance-exam level questions.</p>
       <p>I have taught school students and entrance aspirants, including learners preparing for Assam CEE, NEET and JEE. I believe a good class should make students understand not only which formula to use, but why it works and when it applies.</p>
-      <a class="button button-green" href="/teaching/">Teaching approach & results <span>↗</span></a>
+      <a class="button button-glass button-large" href="/teaching/">Teaching approach & results</a>
     </div>
     <div class="teaching-proof">
       <div class="proof-stat"><strong>90<span>%+</span></strong><p>All six Class 12 Physics students I taught scored above 90% in the subject.</p></div>
@@ -88,9 +88,9 @@ const featured = projects.slice(0, 6);
         <h2>Project <em>Kavach.</em></h2>
         <p>At the 23rd National Space Science Symposium (NSSS 2026), held at Umiam, Meghalaya, I presented Project Kavach: research into melanin-based bio-shielding as a lightweight supplementary protection concept for CubeSat applications.</p>
         <p>The work compared coated and uncoated samples using UV-C exposure as a proxy and documented relative UV-intensity reductions. The research poster, abstract and methodology are featured in the project case study.</p>
-        <a class="button button-green" href="/work/project-kavach/">Explore Project Kavach <span>↗</span></a>
+        <a class="button button-glass button-large kavach-cta" href="/work/project-kavach/">Explore Project Kavach</a>
       </div>
-      <figure class="research-photo"><img src="/images/project-kavach-poster.svg" alt="Bivanjit Paul presenting Project Kavach at the NSSS 2026 event display in Umiam, Meghalaya" loading="lazy" /></figure>
+      <figure class="research-photo"><a href="/work/project-kavach/" aria-label="Open the Project Kavach research case study"><img src="/images/project-kavach-poster.svg" alt="Project Kavach research poster: melanin-based bio-shielding for CubeSats, presented at NSSS 2026" width="900" height="1180" loading="eager" /><span class="research-photo-label">NSSS 2026 · ABSTRACT NSSS2026ABS122</span></a></figure>
     </div>
   </section>
 
@@ -98,6 +98,6 @@ const featured = projects.slice(0, 6);
     <p class="eyebrow">06 / CONNECT</p>
     <h2>Have a project, idea<br />or question? <em>Let's talk.</em></h2>
     <p>I'm open to conversations around software development, AI automation, education technology, Physics teaching and science projects.</p>
-    <a class="button button-primary button-large" href="/contact/">Contact Bivanjit <span>↗</span></a>
+    <a class="button button-primary button-large" href="/contact/">Contact Bivanjit</a>
   </section>
 </BaseLayout>
