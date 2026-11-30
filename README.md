@@ -1,11 +1,22 @@
-# Bivan / Ronin Portfolio V5
+# Bivanjit Paul — Personal Website
 
-Final content-polished version.
+A personal website for Bivanjit Paul, presenting his ventures, selected software projects, teaching and mentorship experience, scientific work, achievements and creative interests.
 
-Updates:
-- Expanded and more descriptive Proof of Work cards.
-- More detailed process introduction and MAP / BUILD / TEST / SHIP explanations.
-- Stronger contact headline and copy.
-- Added subtle proof-detail and contact-note styling.
-- Keeps the V4 dark/purple visual system and animations.
-- Real user-provided links and claims are preserved; placeholders remain only where exact details were not provided.
+## Stack
+- Semantic HTML
+- CSS
+- Vanilla JavaScript
+- Responsive, accessible layout
+- Cloudflare Pages deployment connected to GitHub
+
+## Local preview
+Open `index.html` in a browser, or serve the repository root with any static file server.
+
+## Deployment
+The `main` branch is connected to the Cloudflare Pages project `bivanjit-paul`. Commits to `main` trigger production deployments.
+
+## Content maintenance
+Update the relevant sections in `index.html`. Visual styles are in `style.css`; mobile navigation and reveal interactions are in `script.js`.
+
+## Owner
+Bivanjit Paul
