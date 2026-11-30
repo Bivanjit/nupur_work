@@ -1,0 +1,29 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+---
+<BaseLayout title="Contact Bivanjit Paul | Hojai, Assam" description="Contact Bivanjit Paul for software projects, AI automation, education technology, teaching and research conversations.">
+  <section class="contact-page container">
+    <p class="eyebrow">CONTACT / HOJAI, ASSAM, INDIA</p>
+    <h1>Say <em>hello.</em></h1>
+    <p class="contact-intro">For software and AI projects, education technology, teaching or research conversations, email is the easiest way to reach me.</p>
+    <a class="contact-email" href="mailto:paulbivanjit@gmail.com">paulbivanjit@gmail.com <span>↗</span></a>
+    <button class="copy-email" type="button" data-copy-email="paulbivanjit@gmail.com">Copy email address <span>＋</span></button>
+    <div class="contact-links">
+      <a href="https://github.com/Bivanjit" target="_blank" rel="noreferrer"><span>GITHUB</span><b>Code and projects ↗</b></a>
+      <a href="https://www.linkedin.com/in/bivanjit-paul-29758a286/" target="_blank" rel="noreferrer"><span>LINKEDIN</span><b>Professional profile ↗</b></a>
+      <a href="https://www.instagram.com/biv_annnn/" target="_blank" rel="noreferrer"><span>INSTAGRAM</span><b>Personal and creative work ↗</b></a>
+    </div>
+    <p class="contact-location">CURRENTLY IN <strong>HOJAI, ASSAM</strong></p>
+  </section>
+  <script>
+    document.querySelector("[data-copy-email]")?.addEventListener("click", async (event) => {
+      const button = event.currentTarget;
+      try {
+        await navigator.clipboard.writeText(button.dataset.copyEmail);
+        button.innerHTML = "Email copied <span>✓</span>";
+      } catch {
+        window.location.href = "mailto:" + button.dataset.copyEmail;
+      }
+    });
+  </script>
+</BaseLayout>
