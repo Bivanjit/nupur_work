@@ -140,6 +140,7 @@ const graph = {
           row.addEventListener("focus", update);
         });
       };
+      document.documentElement.classList.add("js");
       const init = () => { setupNavigation(); setupReveals(); setupFilters(); setupProjectPreview(); };
       init();
       document.addEventListener("astro:page-load", init);
