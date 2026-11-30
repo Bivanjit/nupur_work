@@ -8,7 +8,62 @@ const {
   title = "Bivanjit Paul | Founder, Developer & Educator",
   description = "Bivanjit Paul is a founder, software developer and Physics educator from Hojai, Assam, India.",
   image = "/og-cover.svg",
-  noindex = false
+  noindex = false,
+  structuredData = null
+} = Astro.props;
+const site = "https://bivanjit-paul.pages.dev";
+const canonical = new URL(Astro.url.pathname, site).toString();
+const fullImage = new URL(image, site).toString();
+const person = {
+  "@context": "https://schema.org",
+  "@type": "Person",
+  "@id": site + "#person",
+  name: "Bivanjit Paul",
+  url: site,
+  description: "Founder, software developer and Physics educator from Hojai, Assam, India.",
+  jobTitle: ["Founder", "Software Developer", "Physics Educator"],
+  homeLocation: { "@type": "Place", name: "Hojai, Assam, India" },
+  sameAs: ["https://github.com/Bivanjit","https://www.linkedin.com/in/bivanjit-paul-29758a286/","https://www.instagram.com/biv_annnn/"]
+};
+const organizations = [
+  { "@type": "Organization", name: "Bronaxis", url: "https://bronaxis.in", founder: { "@id": site + "#person" } },
+  { "@type": "Organization", name: "SmartPrep Axom", url: "https://smartprepaxom.bronaxis.in", founder: { "@id": site + "#person" } }
+];
+const pathParts = Astro.url.pathname.split("/").filter(Boolean);
+const breadcrumbs = [{ "@type": "ListItem", position: 1, name: "Home", item: site + "/" }];
+if (pathParts.length) {
+  let currentPath = "";
+  pathParts.forEach((part, index) => {
+    currentPath += "/" + part + "/";
+    breadcrumbs.push({
+      "@type": "ListItem",
+      position: index + 2,
+      name: index === pathParts.length - 1 ? title.split("|")[0].trim() : part.replace(/-/g, " ").replace(/\\b\\w/g, (letter) => letter.toUpperCase()),
+      item: site + currentPath
+    });
+  });
+}
+const graph = {
+  "@context": "https://schema.org",
+  "@graph": [
+    person,
+    ...organizations,
+    { "@type": "WebSite", name: "Bivanjit Paul", url: site, publisher: { "@id": site + "#person" } },
+    { "@type": "BreadcrumbList", itemListElement: breadcrumbs },
+    ...(structuredData ? [structuredData] : [])
+  ]
+};-
+import { ClientRouter } from "astro:transitions";
+import Navigation from "../components/Navigation.astro";
+import Footer from "../components/Footer.astro";
+import "../styles/global.css";
+
+const {
+  title = "Bivanjit Paul | Founder, Developer & Educator",
+  description = "Bivanjit Paul is a founder, software developer and Physics educator from Hojai, Assam, India.",
+  image = "/og-cover.svg",
+  noindex = false,
+  structuredData = null
 } = Astro.props;
 const site = "https://bivanjit-paul.pages.dev";
 const canonical = new URL(Astro.url.pathname, site).toString();
@@ -58,7 +113,7 @@ const person = {
     <meta name="twitter:title" content={title} />
     <meta name="twitter:description" content={description} />
     <meta name="twitter:image" content={fullImage} />
-    <script type="application/ld+json" set:html={JSON.stringify(person)} />
+    <script type="application/ld+json" set:html={JSON.stringify(graph)} />
     <ClientRouter />
   </head>
   <body>
