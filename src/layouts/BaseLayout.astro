@@ -15,7 +15,6 @@ const site = "https://bivanjit-paul.pages.dev";
 const canonical = new URL(Astro.url.pathname, site).toString();
 const fullImage = new URL(image, site).toString();
 const person = {
-  "@context": "https://schema.org",
   "@type": "Person",
   "@id": site + "#person",
   name: "Bivanjit Paul",
@@ -23,7 +22,7 @@ const person = {
   description: "Founder, software developer and Physics educator from Hojai, Assam, India.",
   jobTitle: ["Founder", "Software Developer", "Physics Educator"],
   homeLocation: { "@type": "Place", name: "Hojai, Assam, India" },
-  sameAs: ["https://github.com/Bivanjit","https://www.linkedin.com/in/bivanjit-paul-29758a286/","https://www.instagram.com/biv_annnn/"]
+  sameAs: ["https://github.com/Bivanjit", "https://www.linkedin.com/in/bivanjit-paul-29758a286/", "https://www.instagram.com/biv_annnn/"]
 };
 const organizations = [
   { "@type": "Organization", name: "Bronaxis", url: "https://bronaxis.in", founder: { "@id": site + "#person" } },
@@ -31,18 +30,12 @@ const organizations = [
 ];
 const pathParts = Astro.url.pathname.split("/").filter(Boolean);
 const breadcrumbs = [{ "@type": "ListItem", position: 1, name: "Home", item: site + "/" }];
-if (pathParts.length) {
-  let currentPath = "";
-  pathParts.forEach((part, index) => {
-    currentPath += "/" + part + "/";
-    breadcrumbs.push({
-      "@type": "ListItem",
-      position: index + 2,
-      name: index === pathParts.length - 1 ? title.split("|")[0].trim() : part.replace(/-/g, " ").replace(/\\b\\w/g, (letter) => letter.toUpperCase()),
-      item: site + currentPath
-    });
-  });
-}
+let currentPath = "";
+pathParts.forEach((part, index) => {
+  currentPath += "/" + part + "/";
+  const name = index === pathParts.length - 1 ? title.split("|")[0].trim() : part.replace(/-/g, " ").replace(/\\b\\w/g, (letter) => letter.toUpperCase());
+  breadcrumbs.push({ "@type": "ListItem", position: index + 2, name, item: site + currentPath });
+});
 const graph = {
   "@context": "https://schema.org",
   "@graph": [
@@ -51,40 +44,6 @@ const graph = {
     { "@type": "WebSite", name: "Bivanjit Paul", url: site, publisher: { "@id": site + "#person" } },
     { "@type": "BreadcrumbList", itemListElement: breadcrumbs },
     ...(structuredData ? [structuredData] : [])
-  ]
-};-
-import { ClientRouter } from "astro:transitions";
-import Navigation from "../components/Navigation.astro";
-import Footer from "../components/Footer.astro";
-import "../styles/global.css";
-
-const {
-  title = "Bivanjit Paul | Founder, Developer & Educator",
-  description = "Bivanjit Paul is a founder, software developer and Physics educator from Hojai, Assam, India.",
-  image = "/og-cover.svg",
-  noindex = false,
-  structuredData = null
-} = Astro.props;
-const site = "https://bivanjit-paul.pages.dev";
-const canonical = new URL(Astro.url.pathname, site).toString();
-const fullImage = new URL(image, site).toString();
-const person = {
-  "@context": "https://schema.org",
-  "@type": "Person",
-  name: "Bivanjit Paul",
-  url: site,
-  image: fullImage,
-  description,
-  jobTitle: ["Founder", "Software Developer", "Physics Educator"],
-  homeLocation: { "@type": "Place", name: "Hojai, Assam, India" },
-  sameAs: [
-    "https://github.com/Bivanjit",
-    "https://www.linkedin.com/in/bivanjit-paul-29758a286/",
-    "https://www.instagram.com/biv_annnn/"
-  ],
-  founder: [
-    { "@type": "Organization", name: "Bronaxis", url: "https://bronaxis.in" },
-    { "@type": "Organization", name: "SmartPrep Axom", url: "https://smartprepaxom.bronaxis.in" }
   ]
 };
 ---
@@ -160,13 +119,10 @@ const person = {
       const setupFilters = () => {
         const buttons = document.querySelectorAll("[data-filter]");
         const rows = document.querySelectorAll("[data-project-category]");
-        if (!buttons.length || !rows.length) return;
         buttons.forEach((button) => button.addEventListener("click", () => {
           const value = button.getAttribute("data-filter");
           buttons.forEach((item) => item.setAttribute("aria-pressed", String(item === button)));
-          rows.forEach((row) => {
-            row.hidden = value !== "All" && row.getAttribute("data-project-category") !== value;
-          });
+          rows.forEach((row) => { row.hidden = value !== "All" && row.getAttribute("data-project-category") !== value; });
         }));
       };
       const setupProjectPreview = () => {
@@ -184,12 +140,7 @@ const person = {
           row.addEventListener("focus", update);
         });
       };
-      const init = () => {
-        setupNavigation();
-        setupReveals();
-        setupFilters();
-        setupProjectPreview();
-      };
+      const init = () => { setupNavigation(); setupReveals(); setupFilters(); setupProjectPreview(); };
       init();
       document.addEventListener("astro:page-load", init);
     </script>
