@@ -19,7 +19,11 @@ const projectShortcuts = [
 <header class="site-header">
   <a class="wordmark" href="/" aria-label="Bivanjit Paul home"><img src="/bp-logo.webp" alt="Bivanjit Paul" width="54" height="54" /></a>
   <nav class="main-nav" id="main-nav" aria-label="Main navigation">
-    {links.map((item) => item.href === "/work/" ? <div class="nav-work-group"><a class="nav-work-main" href={item.href} aria-current={current.startsWith("/work") ? "page" : undefined}>{item.label}<span class="nav-work-hint">PROJECTS</span></a><div class="nav-project-shortcuts" aria-label="Individual project pages">{projectShortcuts.map((project) => <a class="nav-project-link" href={project.href} aria-current={current === project.href ? "page" : undefined}><span>{project.number}</span>{project.label}</a>)}</div></div> : <a href={item.href} aria-current={(item.href === "/" ? current === "/" : current === item.href || current.startsWith(item.href)) ? "page" : undefined}>{item.label}</a>)}
+    {links.map((item) => <a href={item.href} aria-current={(item.href === "/" ? current === "/" : current === item.href || current.startsWith(item.href)) ? "page" : undefined}>{item.label}</a>)}
+    <div class="nav-project-shortcuts" aria-label="Individual project pages">
+      <p class="nav-project-heading">ALL PROJECTS</p>
+      {projectShortcuts.map((project) => <a class="nav-project-link" href={project.href} aria-current={current === project.href ? "page" : undefined}><span>{project.number}</span>{project.label}</a>)}
+    </div>
   </nav>
   <a class="button button-primary nav-contact" href="/contact/">Let's talk</a>
   <button class="menu-toggle" type="button" aria-label="Open navigation" aria-expanded="false" aria-controls="main-nav"><span></span><span></span></button>
