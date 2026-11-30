@@ -23,3 +23,32 @@
 .social-icon-img{width:26px;height:26px;flex:0 0 26px;object-fit:contain;display:block;border-radius:7px}
 .facebook-icon{background:#2465c7;padding:4px}.linkedin-icon{background:#0878a9;padding:4px}.instagram-icon{background:linear-gradient(135deg,#7651c9,#d94b83,#f1a34d);padding:4px}
 @media(max-width:650px){.hero-actions .hero-choice{min-height:88px}.hero-actions .hero-choice .choice-title{font-size:14px!important}.hero-actions .hero-choice .choice-subtitle{font-size:10px!important}.venture-detail-smart{margin-top:24px}.compact-footer{padding:38px 0 18px!important}.compact-footer .footer-main{padding-bottom:26px}.compact-footer .footer-copy h2{font-size:27px!important}.compact-footer .footer-action{margin-top:18px}.compact-footer .footer-action>.button{max-width:100%}.compact-footer .footer-social a{justify-content:flex-start;gap:8px;font-size:10px}}
+
+
+/* Final fixes from the mobile review */
+.site-header{z-index:100!important;isolation:isolate}
+.main-nav{z-index:101}
+@media(max-width:650px){
+  .main-nav.is-open{
+    background:#0f1521!important;
+    opacity:1!important;
+    backdrop-filter:none!important;
+    -webkit-backdrop-filter:none!important;
+    border-color:#354158!important;
+    box-shadow:0 22px 50px #000b!important;
+  }
+  .main-nav.is-open a{color:#f3f6ff!important}
+  .main-nav.is-open a:hover,.main-nav.is-open a[aria-current=page]{background:#202b40!important;color:#fff!important}
+}
+.smartprep-visual{background:linear-gradient(135deg,#0b1222 0%,#101b33 100%)!important}
+.smartprep-logo{
+  display:block;width:min(66%,270px);height:158px;object-fit:contain;
+  position:relative;z-index:1;border-radius:16px;
+  filter:drop-shadow(0 12px 26px rgba(0,0,0,.35));
+}
+.footer-social a{gap:11px}
+.social-brand-icon{display:block;width:23px;height:23px;flex:0 0 23px;fill:currentColor;color:#f4f7ff;background:transparent!important;border-radius:0!important;padding:0!important}
+.instagram-brand{fill:none}
+.instagram-brand circle:last-child{fill:currentColor;stroke:none}
+.footer-social a:hover .social-brand-icon{color:#9eb8ff}
+.social-icon-img,.social-icon{display:none!important}
