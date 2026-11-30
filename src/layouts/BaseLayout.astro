@@ -112,18 +112,41 @@ const graph = {
         const nav = document.querySelector<HTMLElement>("#main-nav");
         if (!button || !nav || button.dataset.ready === "true") return;
         button.dataset.ready = "true";
+        let lockedScrollY = 0;
+        const unlockPageScroll = () => {
+          document.documentElement.classList.remove("menu-locked");
+          document.body.classList.remove("menu-open");
+          document.body.style.position = "";
+          document.body.style.top = "";
+          document.body.style.left = "";
+          document.body.style.right = "";
+          document.body.style.width = "";
+          window.scrollTo(0, lockedScrollY);
+        };
         const closeMenu = () => {
+          if (button.getAttribute("aria-expanded") !== "true") return;
           button.setAttribute("aria-expanded", "false");
           button.setAttribute("aria-label", "Open navigation");
           nav.classList.remove("is-open");
-          document.body.classList.remove("menu-open");
+          unlockPageScroll();
         };
         button.addEventListener("click", () => {
           const open = button.getAttribute("aria-expanded") !== "true";
           button.setAttribute("aria-expanded", String(open));
           button.setAttribute("aria-label", open ? "Close navigation" : "Open navigation");
           nav.classList.toggle("is-open", open);
-          document.body.classList.toggle("menu-open", open);
+          if (open) {
+            lockedScrollY = window.scrollY;
+            document.documentElement.classList.add("menu-locked");
+            document.body.classList.add("menu-open");
+            document.body.style.position = "fixed";
+            document.body.style.top = "-" + lockedScrollY + "px";
+            document.body.style.left = "0";
+            document.body.style.right = "0";
+            document.body.style.width = "100%";
+          } else {
+            unlockPageScroll();
+          }
         });
         nav.querySelectorAll("a").forEach((link) => link.addEventListener("click", closeMenu));
         document.addEventListener("keydown", (event) => {
