@@ -367,3 +367,15 @@ a{color:inherit}
 @media(prefers-reduced-motion:reduce){
  *,*:before,*:after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
 }
+
+/* Final clean-up: no decorative arrow glyphs in CTA/link controls */
+.arrow-link span,.project-arrow{display:none!important}
+.kavach-cta{margin-top:28px}
+.section-kicker .eyebrow-dot,.eyebrow-dot{display:none!important}
+.site-header .nav-contact{font-size:13px}
+@media(max-width:650px){
+ .hero-actions .hero-choice{width:100%;min-width:0}
+ .research-photo{height:auto}
+ .research-photo img{display:block;min-height:0}
+ .footer-action>.button{width:100%;max-width:360px}
+}
