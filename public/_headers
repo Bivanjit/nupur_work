@@ -10,3 +10,16 @@
 
 /images/*
   Cache-Control: public, max-age=2592000
+
+/site.css
+  Content-Type: text/css; charset=utf-8
+  Cache-Control: public, max-age=86400
+
+/bp-logo.webp
+  Cache-Control: public, max-age=2592000
+
+/images/bp-logo.webp
+  Cache-Control: public, max-age=2592000
+
+/favicon.svg
+  Cache-Control: public, max-age=2592000
