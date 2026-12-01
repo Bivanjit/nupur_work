@@ -10,7 +10,6 @@ export type Project = {
   problem: string;
   architecture: string[];
   outcome: string;
-  link?: string;
 };
 
 export const projects: Project[] = [
@@ -25,8 +24,7 @@ export const projects: Project[] = [
     stack: ["Node.js", "TypeScript", "PostgreSQL", "Prisma", "Solana RPC"],
     problem: "Market and on-chain data arrives from different providers with different schemas, identifiers and levels of reliability. Analysis needs a consistent record before it can be useful.",
     architecture: ["Collect source records from DexScreener, Birdeye and Solana RPC or Helius.", "Validate and map provider-specific fields into a shared observation format.", "Persist normalized records in PostgreSQL for later querying and analysis."],
-    outcome: "The current milestone is the source-to-database pipeline. Signal generation and broader analytics remain separate future work.",
-    link: "https://github.com/Bivanjit/ronin-protocol-bootstrap"
+    outcome: "The current milestone is the source-to-database pipeline. Signal generation and broader analytics remain separate future work."
   },
   {
     slug: "bivqa-os",
@@ -52,8 +50,7 @@ export const projects: Project[] = [
     stack: ["JavaScript", "HTML", "CSS", "Browser APIs"],
     problem: "The experiment explores how a simple sequence of choices and escalating challenges can create a playful browser experience.",
     architecture: ["Collect required player selection before starting.", "Run a challenge sequence with stateful outcomes and score updates.", "Present the result and a share-oriented challenge action."],
-    outcome: "The current repository describes a frontend build. Audio, backend persistence, public leaderboards and server-side score validation are still planned.",
-    link: "https://github.com/Bivanjit/bivan-exe"
+    outcome: "The current repository describes a frontend build. Audio, backend persistence, public leaderboards and server-side score validation are still planned."
   },
   {
     slug: "ai-ops-triage",
@@ -66,8 +63,7 @@ export const projects: Project[] = [
     stack: ["Make", "Webhooks", "LLM", "JSON", "Conditional routing"],
     problem: "Manual triage requires a person to read every request, identify its category and urgency, extract details and decide where it should go.",
     architecture: ["Receive and deduplicate incoming requests through a webhook.", "Validate input and request a structured classification from an LLM.", "Parse and validate the result before conditional routing.", "Flag uncertain or sensitive cases for human review."],
-    outcome: "A working demonstration workflow with structured JSON output, routing logic and human-in-the-loop escalation.",
-    link: "https://github.com/Bivanjit/ai-ops-request-triage"
+    outcome: "A working demonstration workflow with structured JSON output, routing logic and human-in-the-loop escalation."
   },
   {
     slug: "project-kavach",
@@ -93,7 +89,6 @@ export const projects: Project[] = [
     stack: ["React", "TypeScript", "Vite", "Node.js", "Ollama-compatible inference"],
     problem: "The experiment explores a more direct conversational interface while keeping inference, authentication and credit enforcement in a separate backend layer.",
     architecture: ["Present a lightweight browser chat interface.", "Send requests to a backend service for authentication and inference.", "Keep provider credentials and credit enforcement server-side."],
-    outcome: "An experimental project. Deployment, authentication, credit enforcement and production abuse controls remain in development.",
-    link: "https://github.com/Bivanjit/RA-1_The_uncensored_AI"
+    outcome: "An experimental project. Deployment, authentication, credit enforcement and production abuse controls remain in development."
   }
 ];
