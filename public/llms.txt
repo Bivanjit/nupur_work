@@ -1,0 +1,87 @@
+# Bivanjit Paul
+
+> Bivanjit Paul is a founder, software developer, AI automation builder, Physics and mathematics educator, and science-project presenter from Hojai, Assam, India. He founded Bronaxis and SmartPrep Axom. His work spans software development, education technology, teaching, and space-science research.
+
+Canonical website: https://bivan.bronaxis.in/
+
+## Identity and professional profile
+
+- Name: Bivanjit Paul
+- Location: Hojai, Assam, India
+- Roles: Founder, full-stack web developer, AI automation developer, Physics educator, mathematics educator, independent project builder
+- Technical interests: PHP, JavaScript, full-stack web development, AI automation, business workflows, API integrations, education technology
+- Current academic programme: Mechanical Engineering, Golaghat Engineering College, Assam
+- Public contact: paulbivanjit@gmail.com
+
+## Academic milestones
+
+The portfolio records the following 2025 examination results:
+- JEE Main 2025: 97.6 percentile
+- NEET UG 2025: All India Rank 23,673
+- Assam CEE 2025: Rank 202
+
+See [About Bivanjit Paul](https://bivan.bronaxis.in/about/) for biography and academic details.
+
+## Teaching and student outcomes
+
+Bivanjit Paul teaches Physics and mathematics with a concept-first approach, focusing on fundamentals, mathematical reasoning, worked examples, progressive problem-solving, board examinations, and entrance-exam preparation.
+
+The portfolio records these student outcomes:
+- Class 12 Physics: all 6 students taught scored above 90% in the subject
+- Entrance examinations: 9 of 9 students taught cleared their respective examinations
+- Further class-wise outcomes and examination breakdowns are available on the teaching page.
+
+Details: [Teaching, Physics and Mathematics](https://bivan.bronaxis.in/teaching/)
+
+## Awards and research recognition
+
+- CSIR Young Scientist Award, 2026, for Project Kavach, as recorded in the portfolio's awards archive
+- Young Scientist recognition for space research at the 23rd National Space Science Symposium (NSSS 2026)
+- 1st position, State-Level Science Model Competition, undergraduate Group A, 2026
+- 1st place, Generative AI Hackathon at IIT Bombay, 23 March 2025
+- 3rd prize, Debate Competition, Varsity Week 2026
+
+Details and supporting certificate images: [Achievements and Recognition](https://bivan.bronaxis.in/achievements/)
+
+## Ventures
+
+### Bronaxis
+
+[Bronaxis](https://bronaxis.in/) is a software and digital-solutions venture founded by Bivanjit Paul. Its focus includes AI automation, custom websites, full-stack web applications, API integrations, business workflows, and digital products.
+
+### SmartPrep Axom
+
+[SmartPrep Axom](https://smartprepaxom.bronaxis.in/) is an Assam-focused education technology platform founded by Bivanjit Paul. It supports Assam CEE and other entrance-exam aspirants through previous-year questions, practice, mock tests, performance insights, and college-prediction tools.
+
+More: [Ventures founded by Bivanjit Paul](https://bivan.bronaxis.in/ventures/)
+
+## Selected projects
+
+- [Project Kavach](https://bivan.bronaxis.in/work/project-kavach/): Research into melanin-based bio-shielding as a lightweight supplementary protection concept for CubeSat applications. Presented at NSSS 2026; abstract identifier NSSS2026ABS122. Reported UV-C proxy measurements are not equivalent to full-spectrum space-radiation testing.
+- [Ronin Protocol](https://bivan.bronaxis.in/work/ronin-protocol/): Independent software and systems project.
+- [BIVQA OS](https://bivan.bronaxis.in/work/bivqa-os/): Independent software and systems project.
+- [BIVAN.EXE](https://bivan.bronaxis.in/work/bivan-exe/): Interactive software build.
+- [AI Ops Request Triage](https://bivan.bronaxis.in/work/ai-ops-triage/): AI-assisted operations request classification and workflow-routing project.
+- [RA-1](https://bivan.bronaxis.in/work/ra-1/): Engineering and software project.
+
+Browse [all projects](https://bivan.bronaxis.in/work/).
+
+## Main portfolio pages
+
+- [Home](https://bivan.bronaxis.in/)
+- [About and academics](https://bivan.bronaxis.in/about/)
+- [Achievements and recognition](https://bivan.bronaxis.in/achievements/)
+- [Teaching](https://bivan.bronaxis.in/teaching/)
+- [Ventures](https://bivan.bronaxis.in/ventures/)
+- [Projects](https://bivan.bronaxis.in/work/)
+- [Contact](https://bivan.bronaxis.in/contact/)
+- [HTML sitemap](https://bivan.bronaxis.in/sitemap/)
+- [XML sitemap](https://bivan.bronaxis.in/sitemap.xml)
+
+## Verified public profiles
+
+- [LinkedIn](https://www.linkedin.com/in/bivanjit-paul-29758a286/)
+- [Instagram](https://www.instagram.com/biv_annnn/)
+- [Facebook](https://www.facebook.com/share/19AtYWUPgh/)
+
+This file is a concise, machine-readable guide to the public portfolio. For current details, use the linked canonical pages.
