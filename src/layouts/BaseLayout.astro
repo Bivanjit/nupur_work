@@ -1,6 +1,7 @@
 ---
 import Navigation from "../components/Navigation.astro";
 import Footer from "../components/Footer.astro";
+import { projects } from "../data/projects";
 
 const {
   title = "Bivanjit Paul | Founder, Software Developer & Physics Educator",
@@ -48,22 +49,31 @@ const organizations = [
   { "@type": "Organization", "@id": site + "#smartprep-axom", name: "SmartPrep Axom", url: "https://smartprepaxom.bronaxis.in", founder: { "@id": site + "#person" }, description: "An Assam-focused exam intelligence and preparation platform for Assam CEE and other entrance-exam aspirants." }
 ];
 const pathParts = Astro.url.pathname.split("/").filter(Boolean);
-const breadcrumbs = [{ "@type": "ListItem", position: 1, name: "Home", item: site + "/" }];
-let currentPath = "";
-pathParts.forEach((part, index) => {
-  currentPath += "/" + part + "/";
-  const name = index === pathParts.length - 1
-    ? title.split("|")[0].trim()
-    : part.replace(/-/g, " ").replace(/\b\w/g, (letter) => letter.toUpperCase());
-  breadcrumbs.push({ "@type": "ListItem", position: index + 2, name, item: site + currentPath });
-});
+const routeNames: Record<string, string> = { work: "Projects", ventures: "Ventures", about: "About", teaching: "Teaching", achievements: "Achievements & Recognition", contact: "Contact", sitemap: "Sitemap" };
+const projectBySlug = new Map(projects.map((project) => [project.slug, project.name]));
+const pageName = (part: string, isLast: boolean) => {
+  if (part === "work" && isLast) return "Projects";
+  if (projectBySlug.has(part)) return projectBySlug.get(part)!;
+  if (routeNames[part]) return routeNames[part];
+  return isLast ? title.split("|")[0].trim() : part.replace(/-/g, " ").replace(/\b\w/g, (letter) => letter.toUpperCase());
+};
+const breadcrumbs = pathParts.length > 0 ? [
+  { "@type": "ListItem", position: 1, name: "Home", item: site + "/" },
+  ...pathParts.map((part, index) => {
+    const isLast = index === pathParts.length - 1;
+    const url = site + "/" + pathParts.slice(0, index + 1).join("/") + "/";
+    return isLast
+      ? { "@type": "ListItem", position: index + 2, name: pageName(part, true) }
+      : { "@type": "ListItem", position: index + 2, name: pageName(part, false), item: url };
+  })
+] : [];
 const graph = {
   "@context": "https://schema.org",
   "@graph": [
     person,
     ...organizations,
     { "@type": "WebSite", "@id": site + "#website", name: "Bivanjit Paul", url: site, publisher: { "@id": site + "#person" }, inLanguage: "en-IN" },
-    { "@type": "BreadcrumbList", itemListElement: breadcrumbs },
+    ...(breadcrumbs.length >= 2 ? [{ "@type": "BreadcrumbList", itemListElement: breadcrumbs }] : []),
     ...(structuredData ? [structuredData] : [])
   ]
 };
