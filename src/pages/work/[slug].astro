@@ -5,7 +5,7 @@ export function getStaticPaths() {
   return projects.map((project) => ({ params: { slug: project.slug }, props: { project } }));
 }
 const { project } = Astro.props;
-const projectUrl = new URL(Astro.url.pathname, "https://bivanjit-paul.pages.dev").toString();
+const projectUrl = new URL(Astro.url.pathname, "https://bivan.bronaxis.in").toString();
 const isKavach = project.slug === "project-kavach";
 const structuredData = isKavach
   ? { "@type": "ScholarlyArticle", headline: "Project Kavach: Melanin-Based Bio-Shielding for Radiation Protection in CubeSats", author: [{ "@type": "Person", name: "Bivanjit Paul" }, { "@type": "Person", name: "Nupur Debnath" }, { "@type": "Person", name: "Supriya Mazumdar" }], identifier: "NSSS2026ABS122", description: project.summary, url: projectUrl, datePublished: "2026-02-23", inLanguage: "en", hasPart: { "@type": "CreativeWork", name: "Project Kavach 2.0: UG-Level Research & Prototype Framework", description: "A proposed undergraduate-level framework integrating hybrid melanin–polymer composite shielding, radiation trend monitoring, cumulative dose tracking and basic adaptive operational response. It is not a space-qualified system.", educationalLevel: "Undergraduate", additionalProperty: [{ "@type": "PropertyValue", name: "Research status", value: "Proposed prototype framework" }, { "@type": "PropertyValue", name: "Validation limits", value: "No proton or heavy-ion validation; monitoring is based on relative trends" }] } }
