@@ -5,7 +5,7 @@ import { projects } from "../data/projects";
 
 const {
   title = "Bivanjit Paul | Founder, Software Developer & Physics Educator",
-  description = "Bivanjit Paul is a founder, software developer, AI automation builder and Physics educator from Hojai, Assam, India. He founded Bronaxis and SmartPrep Axom and presented Project Kavach at NSSS 2026.",
+  description = "Bivanjit Paul is a teacher at Anfar Super 50 in Hojai, Assam, founder of Bronaxis and SmartPrep Axom, software developer, Physics and mathematics educator, and Project Kavach presenter at NSSS 2026.",
   image = "/bivan.jpg",
   noindex = false,
   structuredData = null
@@ -19,8 +19,8 @@ const person = {
   name: "Bivanjit Paul",
   url: site,
   image: fullImage,
-  description: "Founder of Bronaxis and SmartPrep Axom, full-stack web developer, AI automation builder, Physics educator and science researcher from Hojai, Assam, India.",
-  jobTitle: ["Founder", "Full-Stack Web Developer", "AI Automation Developer", "Physics Educator"],
+  description: "Teacher at Anfar Super 50 in Hojai, Assam; founder of Bronaxis and SmartPrep Axom; full-stack web developer, AI automation builder, Physics and mathematics educator, and science-project presenter.",
+  jobTitle: ["Teacher at Anfar Super 50", "Physics Educator", "Mathematics Educator", "Founder", "Full-Stack Web Developer", "AI Automation Developer"],
   award: [
     "Young Scientist recognition for space research at NSSS 2026",
     "First student from Assam recognised with the Young Scientist designation for space research",
@@ -29,7 +29,9 @@ const person = {
   hasOccupation: [
     { "@type": "Occupation", "name": "Software Developer" },
     { "@type": "Occupation", "name": "Founder" },
-    { "@type": "Occupation", "name": "Physics Educator" }
+    { "@type": "Occupation", "name": "Physics Educator" },
+    { "@type": "Occupation", "name": "Mathematics Educator" },
+    { "@type": "Occupation", "name": "Teacher at Anfar Super 50" }
   ],
   homeLocation: { "@type": "Place", name: "Hojai, Assam, India" },
   knowsAbout: [
@@ -38,8 +40,7 @@ const person = {
     "Assam CEE preparation", "NEET preparation", "JEE preparation",
     "CubeSat concepts", "Melanin-based bio-shielding research"
   ],
-  affiliation: { "@type": "CollegeOrUniversity", name: "Golaghat Engineering College", address: { "@type": "PostalAddress", addressLocality: "Golaghat", addressRegion: "Assam", addressCountry: "IN" } },
-  worksFor: [{ "@id": site + "#bronaxis" }, { "@id": site + "#smartprep-axom" }],
+  worksFor: [{ "@id": site + "#anfar-super-50" }, { "@id": site + "#bronaxis" }, { "@id": site + "#smartprep-axom" }],
   sameAs: [
     "https://www.facebook.com/share/19AtYWUPgh/",
     "https://www.linkedin.com/in/bivanjit-paul-29758a286/",
@@ -47,6 +48,7 @@ const person = {
   ]
 };
 const organizations = [
+  { "@type": "EducationalOrganization", "@id": site + "#anfar-super-50", name: "Anfar Super 50", address: { "@type": "PostalAddress", addressLocality: "Hojai", addressRegion: "Assam", addressCountry: "IN" }, description: "Educational institution in Hojai, Assam, where Bivanjit Paul works as a teacher." },
   { "@type": "Organization", "@id": site + "#bronaxis", name: "Bronaxis", url: "https://bronaxis.in", founder: { "@id": site + "#person" }, description: "A software and AI automation studio founded by Bivanjit Paul, building operational workflows, websites and custom digital systems." },
   { "@type": "Organization", "@id": site + "#smartprep-axom", name: "SmartPrep Axom", url: "https://smartprepaxom.bronaxis.in", founder: { "@id": site + "#person" }, description: "An Assam-focused exam intelligence and preparation platform for Assam CEE and other entrance-exam aspirants." }
 ];
