@@ -1,4 +1,0 @@
-User-agent: *
-Allow: /
-
-Sitemap: https://bivan.bronaxis.in/sitemap.xml
