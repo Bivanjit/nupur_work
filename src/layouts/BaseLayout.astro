@@ -38,6 +38,8 @@ const person = {
     "Assam CEE preparation", "NEET preparation", "JEE preparation",
     "CubeSat concepts", "Melanin-based bio-shielding research"
   ],
+  affiliation: { "@type": "CollegeOrUniversity", name: "Golaghat Engineering College", address: { "@type": "PostalAddress", addressLocality: "Golaghat", addressRegion: "Assam", addressCountry: "IN" } },
+  worksFor: [{ "@id": site + "#bronaxis" }, { "@id": site + "#smartprep-axom" }],
   sameAs: [
     "https://www.facebook.com/share/19AtYWUPgh/",
     "https://www.linkedin.com/in/bivanjit-paul-29758a286/",
@@ -72,6 +74,7 @@ const graph = {
   "@graph": [
     person,
     ...organizations,
+    { "@type": "CreativeWork", "@id": site + "/work/project-kavach/#research", name: "Project Kavach: Melanin-Based Bio-Shielding for CubeSat Applications", identifier: "NSSS2026ABS122", url: site + "/work/project-kavach/", author: { "@id": site + "#person" }, about: ["CubeSat technology", "Melanin-based bio-shielding", "Space science"], description: "Research presented by Bivanjit Paul at the 23rd National Space Science Symposium (NSSS 2026), exploring melanin-based coatings as supplementary bio-inspired shielding for CubeSat applications. The reported UV-C measurements are proxy measurements, not full-spectrum space-radiation validation." },
     { "@type": "WebSite", "@id": site + "#website", name: "Bivanjit Paul", url: site, publisher: { "@id": site + "#person" }, inLanguage: "en-IN" },
     ...(breadcrumbs.length >= 2 ? [{ "@type": "BreadcrumbList", itemListElement: breadcrumbs }] : []),
     ...(structuredData ? [structuredData] : [])
