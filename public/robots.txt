@@ -5,3 +5,6 @@ User-agent: *
 Allow: /
 
 Sitemap: https://bivan.bronaxis.in/sitemap.xml
+
+# AI Context File
+LLMs-Txt: https://bivan.bronaxis.in/llms.txt
