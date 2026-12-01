@@ -1,13 +1,38 @@
-const sitemap = "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<urlset xmlns=\"http://www.sitemaps.org/schemas/sitemap/0.9\">\n  <url><loc>https://bivan.bronaxis.in/</loc><lastmod>2026-12-01</lastmod><changefreq>weekly</changefreq><priority>1.0</priority></url>\n  <url><loc>https://bivan.bronaxis.in/work/</loc><lastmod>2026-12-01</lastmod><changefreq>weekly</changefreq><priority>1.0</priority></url>\n  <url><loc>https://bivan.bronaxis.in/work/ronin-protocol/</loc><lastmod>2026-12-01</lastmod><changefreq>monthly</changefreq><priority>1.0</priority></url>\n  <url><loc>https://bivan.bronaxis.in/work/bivqa-os/</loc><lastmod>2026-12-01</lastmod><changefreq>monthly</changefreq><priority>1.0</priority></url>\n  <url><loc>https://bivan.bronaxis.in/work/bivan-exe/</loc><lastmod>2026-12-01</lastmod><changefreq>monthly</changefreq><priority>1.0</priority></url>\n  <url><loc>https://bivan.bronaxis.in/work/ai-ops-triage/</loc><lastmod>2026-12-01</lastmod><changefreq>monthly</changefreq><priority>1.0</priority></url>\n  <url><loc>https://bivan.bronaxis.in/work/project-kavach/</loc><lastmod>2026-12-01</lastmod><changefreq>monthly</changefreq><priority>1.0</priority></url>\n  <url><loc>https://bivan.bronaxis.in/work/ra-1/</loc><lastmod>2026-12-01</lastmod><changefreq>monthly</changefreq><priority>1.0</priority></url>\n  <url><loc>https://bivan.bronaxis.in/ventures/</loc><lastmod>2026-12-01</lastmod><changefreq>monthly</changefreq><priority>1.0</priority></url>\n  <url><loc>https://bivan.bronaxis.in/teaching/</loc><lastmod>2026-12-01</lastmod><changefreq>monthly</changefreq><priority>1.0</priority></url>\n  <url><loc>https://bivan.bronaxis.in/achievements/</loc><lastmod>2026-12-01</lastmod><changefreq>monthly</changefreq><priority>1.0</priority></url>\n  <url><loc>https://bivan.bronaxis.in/about/</loc><lastmod>2026-12-01</lastmod><changefreq>monthly</changefreq><priority>1.0</priority></url>\n  <url><loc>https://bivan.bronaxis.in/contact/</loc><lastmod>2026-12-01</lastmod><changefreq>monthly</changefreq><priority>1.0</priority></url>\n</urlset>";
+import type { APIRoute } from "astro";
+import { projects } from "../data/projects";
 
-export const prerender = true;
+const site = "https://bivan.bronaxis.in";
+const staticRoutes = [
+  "/",
+  "/work/",
+  "/ventures/",
+  "/teaching/",
+  "/achievements/",
+  "/about/",
+  "/contact/",
+  "/sitemap/"
+];
 
-export function GET() {
-  return new Response(sitemap, {
+const urls = [
+  ...staticRoutes,
+  ...projects.map((project) => `/work/${project.slug}/`)
+];
+
+const escapeXml = (value: string) =>
+  value.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;").replace(/'/g, "&apos;");
+
+const sitemap = `<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+${urls.map((path) => `  <url><loc>${escapeXml(new URL(path, site).toString())}</loc></url>`).join("\n")}
+</urlset>`;
+
+export const GET: APIRoute = () =>
+  new Response(sitemap, {
     status: 200,
     headers: {
       "Content-Type": "application/xml; charset=utf-8",
-      "Cache-Control": "public, max-age=3600"
+      "Cache-Control": "public, max-age=3600, s-maxage=3600",
+      "X-Content-Type-Options": "nosniff"
     }
   });
-}

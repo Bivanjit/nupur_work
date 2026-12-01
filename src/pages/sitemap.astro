@@ -1,0 +1,52 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import { projects } from "../data/projects";
+
+const sections = [
+  { title: "Main pages", links: [
+    { label: "Home", href: "/" },
+    { label: "About Bivanjit", href: "/about/" },
+    { label: "Achievements & Recognition", href: "/achievements/" },
+    { label: "Teaching", href: "/teaching/" },
+    { label: "Ventures", href: "/ventures/" },
+    { label: "Contact", href: "/contact/" }
+  ]},
+  { title: "Projects", links: [
+    { label: "All projects", href: "/work/" },
+    ...projects.map((project) => ({ label: project.name, href: `/work/${project.slug}/` }))
+  ]}
+];
+---
+<BaseLayout
+  title="HTML Sitemap | Bivanjit Paul"
+  description="Browse all pages, projects, achievements and professional information on the official website of Bivanjit Paul."
+>
+  <section class="page-hero container">
+    <p class="section-kicker">WEBSITE DIRECTORY</p>
+    <h1>Explore the <em>website.</em></h1>
+    <p class="page-intro">A complete directory of the main pages and project case studies on Bivanjit Paul's portfolio.</p>
+  </section>
+  <section class="container html-sitemap">
+    {sections.map((section) => (
+      <section class="html-sitemap-section">
+        <h2>{section.title}</h2>
+        <ul>
+          {section.links.map((link) => <li><a href={link.href}>{link.label}<span aria-hidden="true">↗</span></a></li>)}
+        </ul>
+      </section>
+    ))}
+    <p class="html-sitemap-xml">Prefer the machine-readable version? <a href="/sitemap.xml">Open the XML sitemap</a>.</p>
+  </section>
+  <style>
+    .html-sitemap{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px;padding-bottom:100px}
+    .html-sitemap-section{padding:28px;border:1px solid var(--line);border-radius:26px;background:var(--surface)}
+    .html-sitemap-section h2{font-size:23px;margin:0 0 18px;letter-spacing:-.04em}
+    .html-sitemap-section ul{list-style:none;padding:0;margin:0;display:grid;gap:4px}
+    .html-sitemap-section a{display:flex;justify-content:space-between;gap:12px;padding:12px 0;color:var(--text);text-decoration:none;border-bottom:1px solid var(--line)}
+    .html-sitemap-section a:hover{color:var(--blue)}
+    .html-sitemap-section a span{color:var(--muted)}
+    .html-sitemap-xml{grid-column:1/-1;color:var(--muted);font-size:14px}
+    .html-sitemap-xml a{color:var(--blue)}
+    @media(max-width:650px){.html-sitemap{grid-template-columns:1fr;gap:14px;padding-bottom:75px}.html-sitemap-section{padding:22px;border-radius:22px}.html-sitemap-xml{grid-column:auto}}
+  </style>
+</BaseLayout>
