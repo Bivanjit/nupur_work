@@ -66,7 +66,7 @@ const structuredData = isKavach
       <p class="kavach-scope-note">Kavach 2.0 is a proposed undergraduate research prototype framework. UV-C proxy measurements from Kavach 1.0 are not equivalent to proton, heavy-ion or full-spectrum space-radiation testing. The system is intended to demonstrate integration and measurable trends, not replace established satellite shielding.</p>
     </section>}
     <div class="case-content">
-      <section><p class="eyebrow">01 / THE PROBLEM</p><h2>{isKavach ? "Why investigate new shielding materials?" : "Why I started it."}</h2><p>{project.problem}</p></section>
+      <section><p class="eyebrow">01 / THE PROBLEM</p><h2>{isKavach ? "Why investigate new shielding materials?" : "Project motivation."}</h2><p>{project.problem}</p></section>
       <section><p class="eyebrow">02 / HOW IT WORKS</p><h2>{isKavach ? "Research methodology." : "System outline."}</h2><ol class="architecture-list">{project.architecture.map((step) => <li>{step}</li>)}</ol></section>
       <section><p class="eyebrow">03 / RESULTS & CURRENT STATE</p><h2>{isKavach ? "Research results & measurements." : "Where it stands."}</h2><p>{project.outcome}</p>{isKavach && <p>The measurements are comparative UV-C proxy readings. They should be interpreted within the test setup and not as direct evidence of shielding against the complete space-radiation environment.</p>}</section>
       <section><p class="eyebrow">04 / TOOLS & MATERIALS</p><h2>Research and technology.</h2><div class="stack-list">{project.stack.map((item) => <span>{item}</span>)}</div></section>
