@@ -1,6 +1,6 @@
 # Bivanjit Paul
 
-> Bivanjit Paul is a founder, software developer, AI automation builder, Physics and mathematics educator, and science-project presenter from Hojai, Assam, India. He founded Bronaxis and SmartPrep Axom. His work spans software development, education technology, teaching, and space-science research.
+> Bivanjit Paul is a teacher at Anfar Super 50 in Hojai, Assam, founder, software developer, AI automation builder, Physics and mathematics educator, and science-project presenter from Hojai, Assam, India. He founded Bronaxis and SmartPrep Axom. His work spans software development, education technology, teaching, and space-science research.
 
 Canonical website: https://bivan.bronaxis.in/
 
@@ -8,14 +8,20 @@ Canonical website: https://bivan.bronaxis.in/
 
 - Name: Bivanjit Paul
 - Location: Hojai, Assam, India
-- Roles: Founder, full-stack web developer, AI automation developer, Physics educator, mathematics educator, independent project builder
+- Current teaching role: Teacher at Anfar Super 50, Hojai, Assam, India
+- Roles: Teacher, Physics educator, mathematics educator, founder, full-stack web developer, AI automation developer, independent project builder
 - Technical interests: PHP, JavaScript, full-stack web development, AI automation, business workflows, API integrations, education technology
-- Current academic programme: Mechanical Engineering, Golaghat Engineering College, Assam
 - Public contact: paulbivanjit@gmail.com
 
-## Academic milestones
+## Teaching appointment
 
-The portfolio records the following 2025 examination results:
+- Current institution: Anfar Super 50
+- Location: Hojai, Assam, India
+- Subjects: Physics and mathematics
+
+## Entrance examination milestones
+
+Bivanjit Paul's recorded 2025 entrance examination results:
 - JEE Main 2025: 97.6 percentile
 - NEET UG 2025: All India Rank 23,673
 - Assam CEE 2025: Rank 202
