@@ -370,3 +370,48 @@ html.menu-locked,html.menu-locked body{overscroll-behavior:none}
   }
   .venture-panel{border-radius:28px!important}
 }
+
+
+/* Keep the two sitemap destinations grouped as one clean footer element */
+.footer-sitemap-links{
+  display:flex!important;
+  align-items:center!important;
+  justify-content:flex-start!important;
+  flex-wrap:wrap!important;
+  gap:10px 22px!important;
+  min-width:0;
+}
+.footer-sitemap-links a{
+  display:inline-flex!important;
+  align-items:center;
+  white-space:nowrap;
+  color:#aab6ca!important;
+  font-size:9px;
+  line-height:1.5;
+  letter-spacing:.04em;
+  text-decoration:none;
+}
+.footer-sitemap-links a+a{
+  position:relative;
+}
+.footer-sitemap-links a+a:before{
+  content:"";
+  width:3px;height:3px;border-radius:50%;
+  background:currentColor;
+  opacity:.65;
+  position:absolute;
+  left:-13px;
+}
+.footer-sitemap-links a:hover{color:var(--blue)!important}
+@media(max-width:650px){
+  .footer-bottom .footer-sitemap-links{
+    grid-column:1/-1!important;
+    grid-row:auto!important;
+    justify-self:start!important;
+    align-self:center!important;
+    padding:3px 0 1px!important;
+    gap:10px 20px!important;
+  }
+  .footer-sitemap-links a{font-size:9px!important}
+  .footer-bottom>a:last-child{grid-column:2!important;grid-row:2!important}
+}
