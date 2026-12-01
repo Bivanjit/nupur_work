@@ -332,3 +332,41 @@ html.menu-locked,html.menu-locked body{overscroll-behavior:none}
 .achievement-image{cursor:default!important}
 .achievement-external{display:inline-flex;text-decoration:none!important}
 .achievement-actions .button:after,.achievement-external:after,.resume-panel .button:after{content:none!important;display:none!important}
+
+
+/* SmartPrep Axom identity tile: compact, rounded and aligned with the portfolio */
+.smartprep-visual{
+  border-radius:32px 32px 0 0;
+  background:
+    radial-gradient(circle at 50% 42%,rgba(40,115,255,.20),transparent 45%),
+    linear-gradient(145deg,#0b1428 0%,#101d38 58%,#102b35 100%)!important;
+}
+.smartprep-logo{
+  width:116px!important;
+  height:116px!important;
+  max-width:116px!important;
+  max-height:116px!important;
+  min-width:116px!important;
+  object-fit:cover!important;
+  border-radius:30px!important;
+  padding:0!important;
+  border:1px solid rgba(151,190,255,.35)!important;
+  background:#071b43!important;
+  box-shadow:0 16px 38px rgba(0,0,0,.42),0 0 0 7px rgba(83,137,255,.08)!important;
+  filter:none!important;
+  overflow:hidden;
+}
+.venture-panel{
+  border-radius:30px!important;
+  overflow:hidden!important;
+}
+.venture-visual{overflow:hidden!important}
+@media(max-width:650px){
+  .smartprep-visual{height:190px!important;border-radius:28px 28px 0 0!important}
+  .smartprep-logo{
+    width:108px!important;height:108px!important;
+    min-width:108px!important;max-width:108px!important;
+    max-height:108px!important;border-radius:28px!important;
+  }
+  .venture-panel{border-radius:28px!important}
+}
