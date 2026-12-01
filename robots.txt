@@ -1,3 +1,4 @@
 User-agent: *
 Allow: /
-Sitemap: https://bivanjit-paul.pages.dev/sitemap.xml
+
+Sitemap: https://bivan.bronaxis.in/sitemap.xml

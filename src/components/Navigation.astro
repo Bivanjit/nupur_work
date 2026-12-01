@@ -1,0 +1,31 @@
+---
+const links = [
+  { href: "/", label: "Home" },
+  { href: "/work/", label: "Work" },
+  { href: "/ventures/", label: "Ventures" },
+  { href: "/teaching/", label: "Teaching" },
+  { href: "/about/", label: "About" },
+  { href: "/achievements/", label: "Achievements" }
+];
+const current = Astro.url.pathname;
+const projectShortcuts = [
+  { href: "/work/ronin-protocol/", label: "Ronin Protocol", number: "01" },
+  { href: "/work/bivqa-os/", label: "BIVQA OS", number: "02" },
+  { href: "/work/bivan-exe/", label: "BIVAN.EXE", number: "03" },
+  { href: "/work/ai-ops-triage/", label: "AI Ops Triage", number: "04" },
+  { href: "/work/project-kavach/", label: "Project Kavach", number: "05" },
+  { href: "/work/ra-1/", label: "RA-1", number: "06" }
+];
+---
+<header class="site-header">
+  <a class="wordmark" href="/" aria-label="Bivanjit Paul home"><img src="/bp-logo.webp" alt="Bivanjit Paul" width="54" height="54" /></a>
+  <nav class="main-nav" id="main-nav" aria-label="Main navigation">
+    {links.map((item) => <a href={item.href} aria-current={(item.href === "/" ? current === "/" : current === item.href || current.startsWith(item.href)) ? "page" : undefined}>{item.label}</a>)}
+    <div class="nav-project-shortcuts" aria-label="Individual project pages">
+      <p class="nav-project-heading">ALL PROJECTS</p>
+      {projectShortcuts.map((project) => <a class="nav-project-link" href={project.href} aria-current={current === project.href ? "page" : undefined}><span>{project.number}</span>{project.label}</a>)}
+    </div>
+  </nav>
+  <a class="button button-primary nav-contact" href="/contact/">Let's talk</a>
+  <button class="menu-toggle" type="button" aria-label="Open navigation" aria-expanded="false" aria-controls="main-nav"><span></span><span></span></button>
+</header>

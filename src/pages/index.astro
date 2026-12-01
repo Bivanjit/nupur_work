@@ -1,0 +1,103 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import { projects } from "../data/projects";
+const featured = projects.slice(0, 6);
+---
+<BaseLayout
+  title="Bivanjit Paul | Founder of Bronaxis & SmartPrep Axom | Developer, Educator"
+  description="Official website of Bivanjit Paul from Hojai, Assam, India: founder of Bronaxis and SmartPrep Axom, full-stack web developer, AI automation builder, Physics educator, and NSSS 2026 Project Kavach presenter."
+>
+  <section class="home-hero container">
+    <div class="hero-copy">
+      <p class="section-kicker"><span class="eyebrow-dot"></span> FOUNDER · DEVELOPER · EDUCATOR</p>
+      <h1>Software, Physics<br />and <em>space research.</em></h1>
+      <p class="hero-intro"><strong>I'm Bivanjit Paul, 19</strong>, a founder and software developer from Hojai, Assam. I founded Bronaxis and SmartPrep Axom, build web systems with PHP and JavaScript, teach Physics and mathematics, and presented Project Kavach at NSSS 2026.</p>
+      <div class="hero-actions">
+        <a class="button button-primary hero-choice" href="/work/"><span class="choice-title">Explore my work</span><span class="choice-subtitle">Selected projects & builds</span></a>
+        <a class="button button-glass hero-choice" href="/about/"><span class="choice-title">My story</span><span class="choice-subtitle">Background & experience</span></a>
+        <a class="button button-soft hero-choice" href="/achievements/"><span class="choice-title">Achievements</span><span class="choice-subtitle">Awards, certificates & resume</span></a>
+      </div>
+      <div class="hero-footnote"><span>FOUNDER · BRONAXIS</span><span>FOUNDER · SMARTPREP AXOM</span><span>PROJECT KAVACH · NSSS 2026</span></div>
+    </div>
+    <div class="hero-portrait" data-reveal>
+      <div class="portrait-frame">
+        <img src="/images/bivanjit-portrait.webp" alt="Bivanjit Paul, founder and software developer from Hojai, Assam" fetchpriority="high" />
+      </div>
+      <p class="portrait-caption"><span>THE PERSON BEHIND THE PROJECTS</span><span>ASSAM, INDIA</span></p>
+    </div>
+    <div class="hero-bottomline"><span>SOFTWARE · AI · EDUCATION · SCIENCE</span><span>INDEPENDENT BUILDER FROM ASSAM </span></div>
+  </section>
+
+  <section class="intro-band">
+    <div class="container intro-band-inner">
+      <p class="eyebrow">ABOUT BIVANJIT PAUL</p>
+      <p>I work across technology, education and research. My focus is on building useful things: software that solves real problems, learning tools that support students, and science projects that turn questions into experiments.</p>
+    </div>
+  </section>
+
+  <section class="recognition-banner container" data-reveal><div><p class="eyebrow">RESEARCH RECOGNITION · NSSS 2026</p><h2>Young Scientist recognition for space research.</h2><p>I am proud to be the first student from Assam to receive the Young Scientist designation for space research. I presented Project Kavach at the 23rd National Space Science Symposium in Umiam, Meghalaya, and also won the 2026 State-Level Science Exhibition.</p></div><a class="button button-soft" href="/achievements/">View all achievements</a></section>
+
+  <section class="section container" data-reveal>
+    <div class="section-heading">
+      <p class="eyebrow">01 / WHO I AM</p>
+      <h2>A founder's mindset.<br /><em>A builder's hands-on approach.</em></h2>
+      <p>I am interested in the complete journey from identifying a problem to designing a solution, developing it, testing the details and improving it through real use. I work with PHP, JavaScript and modern web technologies, and I am especially interested in AI-powered workflows and education technology.</p>
+    </div>
+    <div class="venture-split">
+      <article class="venture-panel">
+        <div class="venture-visual bronaxis-visual"><span class="visual-kicker">SOFTWARE · AI · AUTOMATION</span><div class="bronaxis-word">BRONAXIS<span>.</span></div><span class="visual-bottom">A SOFTWARE & DIGITAL SOLUTIONS STUDIO</span></div>
+        <div class="venture-description"><p class="eyebrow">FOUNDER / 01</p><h3>Bronaxis , building digital solutions and automated systems.</h3><p>Bronaxis is my technology venture focused on AI automation, full-stack web development, custom websites, business workflows and digital products. I work on practical solutions that connect business needs with reliable software.</p><a class="button button-glass button-compact" href="https://bronaxis.in" target="_blank" rel="noreferrer">Explore Bronaxis</a></div>
+      </article>
+      <article class="venture-panel">
+        <div class="venture-visual smartprep-visual"><span class="visual-kicker">EDUCATION TECHNOLOGY · ASSAM</span><img class="smartprep-logo" src="/smartprep-axom-logo.svg" alt="SmartPrep Axom logo" width="512" height="512" loading="lazy" /><span class="visual-bottom">PREPARE SMARTER · PERFORM BETTER</span></div>
+        <div class="venture-description"><p class="eyebrow">FOUNDER / 02</p><h3>SmartPrep Axom , exam preparation built for Assam.</h3><p>SmartPrep Axom is an education platform I am building for Assam CEE aspirants and other entrance-exam students. It brings together previous-year questions, practice, mock tests, performance insights and college-prediction tools.</p><a class="button button-glass button-compact" href="https://smartprepaxom.bronaxis.in" target="_blank" rel="noreferrer">Explore SmartPrep Axom</a></div>
+      </article>
+    </div>
+  </section>
+
+  <section class="work-preview">
+    <div class="container">
+      <div class="section-heading"><p class="eyebrow">02 / SOFTWARE & PROJECTS</p><h2>From product ideas<br />to <em>working systems.</em></h2><p>My project work covers AI-assisted operations, student tools, web applications, data pipelines, interactive experiments and science research. Each project has a different goal, approach and stage of development.</p></div>
+      <div class="home-project-list">
+        {featured.map((project) => <a class="home-project-row" href={`/work/${project.slug}/`}><span class="project-number">{project.number}</span><span class="project-name">{project.name}<small>Open dedicated project page</small></span><span class="project-view">View project</span></a>)}
+      </div>
+      <div style="text-align:center;margin-top:28px"><a class="button button-primary button-large" href="/work/">View all projects</a></div>
+    </div>
+  </section>
+
+  <section class="teaching-preview container" data-reveal>
+    <div class="teaching-copy">
+      <p class="eyebrow">03 / PHYSICS & MATHEMATICS EDUCATION</p>
+      <h2>Make the basics strong.<br /><em>Then aim higher.</em></h2>
+      <p>Teaching is an important part of my work. I focus on explaining concepts from first principles, strengthening mathematical foundations, solving problems step by step and helping students move from basic understanding to board and entrance-exam level questions.</p>
+      <p>I have taught school students and entrance aspirants, including learners preparing for Assam CEE, NEET and JEE. I believe a good class should make students understand not only which formula to use, but why it works and when it applies.</p>
+      <a class="button button-glass button-large" href="/teaching/">Teaching approach & results</a>
+    </div>
+    <div class="teaching-proof">
+      <div class="proof-stat"><strong>90<span>%+</span></strong><p>All six Class 12 Physics students I taught scored above 90% in the subject.</p></div>
+      <div class="proof-stat"><strong>9<span>/9</span></strong><p>Nine entrance-exam students I taught cleared their respective examinations.</p></div>
+      <div class="proof-foot">CLASS 12 PHYSICS · ASSAM CEE · NEET · JEE</div>
+    </div>
+  </section>
+
+  <section class="research-strip">
+    <div class="container research-inner">
+      <div class="research-copy">
+        <p class="section-kicker green">04 / SCIENCE & RESEARCH</p>
+        <h2>Project <em>Kavach.</em></h2>
+        <p>At the 23rd National Space Science Symposium (NSSS 2026), held at Umiam, Meghalaya, I presented Project Kavach: research into melanin-based bio-shielding as a lightweight supplementary protection concept for CubeSat applications.</p>
+        <p>The work compared coated and uncoated samples using UV-C exposure as a proxy and documented relative UV-intensity reductions. The research poster, abstract and methodology are featured in the project case study.</p>
+        <a class="button button-glass button-large kavach-cta" href="/work/project-kavach/">Explore Project Kavach</a>
+      </div>
+      <figure class="research-photo"><a href="/work/project-kavach/" aria-label="Open the Project Kavach research case study"><img src="/images/project-kavach-poster.webp" alt="Project Kavach research poster: melanin-based bio-shielding for CubeSats, presented at NSSS 2026" width="900" height="1180" loading="eager" /><span class="research-photo-label">NSSS 2026 · ABSTRACT NSSS2026ABS122</span></a></figure>
+    </div>
+  </section>
+
+  <section class="closing-cta container">
+    <p class="eyebrow">06 / CONNECT</p>
+    <h2>Have a project, idea<br />or question? <em>Let's talk.</em></h2>
+    <p>I'm open to conversations around software development, AI automation, education technology, Physics teaching and science projects.</p>
+    <a class="button button-primary button-large" href="/contact/">Contact Bivanjit</a>
+  </section>
+
+</BaseLayout>

@@ -1,0 +1,15 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import { projects } from "../../data/projects";
+const categories = ["All", "AI & Systems", "EdTech", "Web3 & Data", "Experiments", "Science"];
+---
+<BaseLayout title="Projects by Bivanjit Paul | Software, AI, EdTech & Science" description="Explore software projects and research by Bivanjit Paul, including AI automation workflows, education technology, web applications, data systems, interactive experiments and Project Kavach.">
+  <section class="page-hero container"><p class="section-kicker">PORTFOLIO · PROJECT ARCHIVE</p><h1>Ideas into <em>execution.</em></h1><p class="page-intro">A detailed archive of software, AI automation, education technology, data systems and science research by Bivanjit Paul. Each project includes its purpose, approach, tools, current status and the work completed so far.</p></section>
+  <section class="container work-index-section">
+    <div class="filter-bar" aria-label="Filter projects">{categories.map((category,index)=><button type="button" data-filter={category} aria-pressed={index===0?"true":"false"}>{category}</button>)}</div>
+    <div class="work-index-layout">
+      <div class="work-index-list">{projects.map((project)=><a class="work-index-row" href={`/work/${project.slug}/`} data-project-category={project.category} data-preview-title={project.name} data-preview-copy={project.summary} data-preview-category={project.category}><span class="project-number">{project.number}</span><span class="index-project-name">{project.name}<small>{project.summary}</small></span><span class="index-project-category">{project.category}</span><span class="index-project-status">{project.status}</span><span class="project-arrow">↗</span></a>)}</div>
+      <aside class="project-preview" aria-live="polite"><div class="preview-art"><span class="preview-orbit"></span><span class="preview-monogram">BP</span><span class="preview-art-caption">PROJECT INDEX · 2026</span></div><p class="eyebrow" data-preview-target="category">WEB3 & DATA</p><h2 data-preview-target="title">Ronin Protocol</h2><p data-preview-target="copy">A Solana-first pipeline for collecting, normalizing and storing on-chain market observations.</p></aside>
+    </div>
+  </section>
+</BaseLayout>
