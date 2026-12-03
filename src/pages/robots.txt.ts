@@ -3,7 +3,10 @@ import type { APIRoute } from "astro";
 const body = [
   "User-agent: *",
   "Allow: /",
+  "Allow: /llms.txt",
   "",
+  "# AI-readable site overview",
+  "# https://bivan.bronaxis.in/llms.txt",
   "Sitemap: https://bivan.bronaxis.in/sitemap-index.xml",
   ""
 ].join("\n");
