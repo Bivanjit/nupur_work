@@ -1,9 +1,0 @@
-User-agent: Googlebot
-Allow: /
-
-User-agent: *
-Allow: /
-
-Sitemap: https://bivan.bronaxis.in/sitemap-index.xml
-
-# AI-readable context file: https://bivan.bronaxis.in/llms.txt
