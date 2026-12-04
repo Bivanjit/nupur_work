@@ -2,7 +2,6 @@ User-agent: *
 Allow: /
 
 Sitemap: https://bivan.bronaxis.in/sitemap.xml
-Sitemap: https://bivan.bronaxis.in/sitemap-index.xml
 
 # Machine-readable site overview
 # https://bivan.bronaxis.in/llms.txt
